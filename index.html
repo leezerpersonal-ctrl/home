@@ -1,1 +1,2371 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>115年國小主任儲訓班 - 校園溝通表達模擬抽題系統</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter & Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f7fa',
+                            100: '#e4ecf5',
+                            500: '#2b5a8f',
+                            600: '#1e3e65',
+                            700: '#142a45',
+                            accent: '#e67e22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans flex flex-col antialiased">
 
+<header class="bg-gradient-to-r from-brand-700 via-brand-600 to-slate-900 text-white shadow-xl relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(43,90,143,0.4),transparent)] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-amber-500 text-slate-950 text-xs font-black px-2.5 py-1 rounded-full uppercase tracking-wider">
+                        115年 國小主任儲訓
+                    </span>
+                    <span class="text-slate-300 text-xs font-semibold">
+                        <i class="fa-regular fa-calendar-days mr-1"></i> 主任口說黃金邏輯精進系統
+                    </span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2">
+                    校園溝通表達模擬抽題系統
+                </h1>
+                <p class="text-slate-300 text-sm max-w-2xl leading-relaxed">
+                    以「我們」代表學校發言，貫徹「家長是教育的合夥人」理念。危機處理秉持「新聞稿格式、先定義問題、先處理危機不先究責」原則，展現卓越領導力！
+                </p>
+            </div>
+            <!-- 口試計時組件 -->
+            <div class="bg-slate-900/60 backdrop-blur border border-slate-700/50 p-4 rounded-2xl flex items-center gap-4 self-start md:self-auto min-w-[280px]">
+                <div class="p-3 bg-brand-500/20 rounded-xl text-brand-400">
+                    <i id="timer-icon" class="fa-solid fa-hourglass-start text-xl animate-pulse"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex justify-between text-xs text-slate-400 mb-1 font-semibold">
+                        <span id="timer-status">擬答準備中</span>
+                        <span id="timer-limit">限時: 2:00</span>
+                    </div>
+                    <div id="timer-display" class="text-2xl font-black text-white tracking-widest font-mono">
+                        02:00
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <button id="btn-timer-toggle" onclick="toggleTimer()" class="p-2 bg-brand-500 hover:bg-brand-600 active:scale-95 transition-all text-white text-xs rounded-lg font-bold">
+                        開始
+                    </button>
+                    <button id="btn-timer-reset" onclick="resetTimer()" class="p-2 bg-slate-800 hover:bg-slate-700 active:scale-95 transition-all text-slate-300 text-xs rounded-lg">
+                        重設
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Toast 提示容器 -->
+<div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2"></div>
+
+<main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+    <section class="lg:col-span-4 flex flex-col gap-6">
+        
+        <!-- 核心思考邏輯面板 (全面重構，呼應主任行政邏輯與新標準) -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+            <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-brain text-brand-500"></i> 主任行政口說核心思考邏輯
+            </h2>
+            
+            <div class="space-y-4 text-xs">
+                <!-- 邏輯1：致詞勉勵 -->
+                <div class="p-3.5 bg-indigo-50/70 border border-indigo-100 rounded-xl hover:shadow-sm transition-all">
+                    <span class="font-bold text-indigo-800 block mb-1.5">
+                        <i class="fa-solid fa-microphone-lines mr-1"></i> 1. 致詞勉勵模組 (高感度連結)
+                    </span>
+                    <p class="text-slate-600 leading-relaxed space-y-1">
+                        <span class="text-slate-950 font-semibold">● 身分明確：</span>以「我們」代表學校，杜絕單打獨鬥。<br>
+                        <span class="text-slate-950 font-semibold">● 精準對象：</span>對家長用專業、對志工用感謝、對孩子用童趣。<br>
+                        <span class="text-slate-950 font-semibold">● 核心哲學：</span>必提「<span class="text-brand-accent font-bold">家長是我們教育的合夥人</span>」。<br>
+                        <span class="text-slate-950 font-semibold">● 靈魂Slogan：</span>以親師生共好金句，做強而有力的結尾。
+                    </p>
+                </div>
+
+                <!-- 邏輯2：校園宣導 -->
+                <div class="p-3.5 bg-emerald-50/70 border border-emerald-100 rounded-xl hover:shadow-sm transition-all">
+                    <span class="font-bold text-emerald-800 block mb-1.5">
+                        <i class="fa-solid fa-bullhorn mr-1"></i> 2. 校園宣導模組 (行為與關懷引導)
+                    </span>
+                    <p class="text-slate-600 leading-relaxed space-y-1">
+                        <span class="text-slate-950 font-semibold">● 宣講對象：</span>對孩子以故事或好記口訣切入，加強其能理解的語言。<br>
+                        <span class="text-slate-950 font-semibold">● 行政支援：</span>宣示「我們學校」是孩子最堅實的依靠與安全防護網。<br>
+                        <span class="text-slate-950 font-semibold">● 合夥協同：</span>邀請教育合夥人（家長）在家庭端同步引導。<br>
+                        <span class="text-slate-950 font-semibold">● 行動Slogan：</span>用響亮的自律口號，深植親師生腦海。
+                    </p>
+                </div>
+
+                <!-- 邏輯3：校務說明 -->
+                <div class="p-3.5 bg-teal-50/70 border border-teal-100 rounded-xl hover:shadow-sm transition-all">
+                    <span class="font-bold text-teal-800 block mb-1.5">
+                        <i class="fa-solid fa-folder-open mr-1"></i> 3. 校務說明模組 (專業與透明溝通)
+                    </span>
+                    <p class="text-slate-600 leading-relaxed space-y-1">
+                        <span class="text-slate-950 font-semibold">● 依法合規：</span>緊扣中央政策、課綱精神，站穩「我們」辦學立場。<br>
+                        <span class="text-slate-950 font-semibold">● 教師減負：</span>承諾行政全責支撐、提供公版模組與數位減負配套。<br>
+                        <span class="text-slate-950 font-semibold">● 合夥人對話：</span>重申家長是合夥人，重大政策維持高度透明。<br>
+                        <span class="text-slate-950 font-semibold">● 行政Slogan：</span>以行政多用心、教師更專心、家長最安心結尾。
+                    </p>
+                </div>
+
+                <!-- 邏輯4：危機發言 -->
+                <div class="p-3.5 bg-rose-50/80 border border-rose-100 rounded-xl hover:shadow-sm transition-all">
+                    <span class="font-bold text-rose-800 block mb-1.5">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> 4. 危機發言模組 (高規危機應變)
+                    </span>
+                    <p class="text-slate-600 leading-relaxed space-y-1 font-medium">
+                        <span class="text-slate-950 font-bold">● 新聞稿宣告：</span>以官方「我們（學校）」新聞稿格式發表聲明。<br>
+                        <span class="text-slate-950 font-bold">● 定義問題，說明細節：</span>坦誠公布事件起因與現行具體狀況。<br>
+                        <span class="text-slate-950 font-bold">● 先處理危機，不先究責：</span>優先救治、心輔安定與阻斷，究責後續依法處理。<br>
+                        <span class="text-slate-950 font-bold">● 合夥人聯防與Slogan：</span>攜手合夥人，以「誠實擔當、寸步不讓」金句收尾。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 快速收藏篩選 -->
+            <div class="flex items-center justify-between pt-4 mt-3 border-t border-slate-100 text-xs">
+                <span class="font-bold text-slate-600"><i class="fa-solid fa-star text-amber-500 mr-1"></i> 僅顯示我的收藏星號</span>
+                <button id="filter-starred" onclick="toggleStarredFilter()" class="w-10 h-6 bg-slate-200 rounded-full relative transition-colors duration-200 focus:outline-none">
+                    <span class="block w-4 h-4 rounded-full bg-white absolute top-1 left-1 shadow transition-transform duration-200" id="starred-toggle-dot"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 題庫清單側欄 -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex-grow flex flex-col max-h-[400px] lg:max-h-[500px]">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-list-ol text-brand-500"></i> 題目列表
+                    <span id="filtered-count" class="text-xs font-semibold bg-brand-100 text-brand-600 px-2 py-0.5 rounded-full">41/41</span>
+                </h2>
+                <button onclick="shuffleAndSelect()" class="text-xs font-bold text-brand-500 hover:text-brand-600 hover:underline">
+                    <i class="fa-solid fa-dice-three mr-1"></i>隨機挑一題
+                </button>
+            </div>
+            <!-- 搜尋框 -->
+            <div class="relative mb-2">
+                <input type="text" id="search-q" oninput="applyFilters()" placeholder="搜尋題目、行政角色或關鍵字..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3.5 top-2.5 text-xs"></i>
+            </div>
+            <!-- 排除狀態管理面板 -->
+            <div class="flex items-center justify-between bg-slate-50 p-2 rounded-xl mb-3 border border-slate-200 text-[11px] font-semibold text-slate-600">
+                <button onclick="toggleShowExcluded()" id="btn-show-excluded" class="hover:text-brand-500 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-eye-slash text-slate-400" id="icon-show-excluded"></i> 
+                    查看已排除 (<span id="excluded-count" class="text-rose-500">0</span>)
+                </button>
+                <button onclick="resetExcluded()" class="text-rose-500 hover:text-rose-700 transition-colors flex items-center gap-1">
+                    <i class="fa-solid fa-trash-can-arrow-up"></i> 全部加回
+                </button>
+            </div>
+            <!-- 捲動列表 -->
+            <div id="question-list-container" class="space-y-1.5 overflow-y-auto flex-grow pr-1 custom-scrollbar">
+                <!-- JS 動態生成項目 -->
+            </div>
+        </div>
+    </section>
+
+    <section class="lg:col-span-8 flex flex-col gap-6">
+        
+        <!-- 操作按鈕列 -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <button onclick="previousQuestion()" class="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 active:scale-95 text-slate-600 text-sm font-bold rounded-xl shadow-sm transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> 上一題
+                </button>
+                <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2 bg-brand-500 hover:bg-brand-600 active:scale-95 text-white text-sm font-bold rounded-xl shadow-md shadow-brand-500/10 transition-all flex items-center gap-2">
+                    下一題 <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <button id="star-current-btn" onclick="toggleStarCurrent()" class="p-2 bg-white border border-slate-200 text-slate-400 hover:text-amber-500 rounded-xl shadow-sm transition-all text-base" title="標記收藏">
+                    <i id="star-current-icon" class="fa-regular fa-star"></i>
+                </button>
+                <button id="exclude-current-btn" onclick="toggleExcludeCurrent()" class="p-2 bg-white border border-slate-200 text-slate-400 hover:text-rose-500 rounded-xl shadow-sm transition-all text-base flex items-center gap-1" title="將此題移出/加回題庫">
+                    <i id="exclude-current-icon" class="fa-solid fa-eye"></i>
+                </button>
+                <button onclick="drawRandom()" class="px-5 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 active:scale-95 text-slate-950 text-sm font-black rounded-xl shadow-lg shadow-amber-500/20 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-shuffle"></i> 命運抽題
+                </button>
+            </div>
+        </div>
+
+        <!-- 卡片展示容器 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 relative transition-all duration-300" id="card-main">
+            
+            <!-- 考生自介與讀題起手式區塊 (黃金口說起手式) -->
+            <div class="bg-amber-50/60 border border-amber-200/80 rounded-2xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="text-sm font-bold text-slate-700 flex flex-wrap items-center gap-1 leading-relaxed">
+                    <i class="fa-solid fa-id-card text-amber-500 mr-1.5 animate-pulse"></i>
+                    我是 
+                    <input type="text" id="user-class" oninput="saveUserInfo()" value="B班" placeholder="B班" class="bg-white border border-slate-300 rounded px-2 py-0.5 w-16 text-center text-brand-700 font-extrabold focus:ring-2 focus:ring-brand-500 focus:outline-none"> 
+                    <input type="text" id="user-name" oninput="saveUserInfo()" value="王小明" placeholder="姓名" class="bg-white border border-slate-300 rounded px-2 py-0.5 w-24 text-center text-brand-700 font-extrabold focus:ring-2 focus:ring-brand-500 focus:outline-none">，
+                    抽到的是第 <span id="opening-id" class="text-brand-600 font-black text-base px-2.5 py-0.5 bg-brand-100 rounded-md font-mono">01</span> 題，(讀題)
+                </div>
+                <button onclick="speakOpening()" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 active:scale-95 text-slate-950 font-bold text-xs rounded-xl transition-all flex items-center gap-1.5 self-end sm:self-auto" title="語音模擬朗讀自介與讀題">
+                    <i class="fa-solid fa-volume-high"></i> 示範朗讀
+                </button>
+            </div>
+
+            <!-- 上方標籤與資訊 -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+                <div class="flex flex-wrap gap-2 items-center">
+                    <span id="badge-id" class="text-xs font-black bg-brand-700 text-white px-3 py-1 rounded-full">
+                        題號 #01
+                    </span>
+                    <span id="badge-category" class="text-xs font-bold bg-indigo-50 text-indigo-600 border border-indigo-200/50 px-3 py-1 rounded-full">
+                        致詞勉勵
+                    </span>
+                </div>
+                <div class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-tie text-brand-500"></i> 指定擔當角色：
+                    <span id="badge-role" class="text-slate-700 font-extrabold text-sm">教務主任</span>
+                </div>
+            </div>
+
+            <!-- 題目主視覺 -->
+            <div class="mb-8">
+                <p class="text-xs font-bold text-brand-accent tracking-wider uppercase mb-1">情境模擬題目描述</p>
+                <h3 id="card-title" class="text-lg sm:text-2xl font-black text-slate-900 leading-snug">
+                    您是教務主任，請於期初第一次家長代表大會，代表學校致詞。
+                </h3>
+            </div>
+
+            <!-- 答題引導與擬答分頁區 -->
+            <div class="border-b border-slate-200 mb-6">
+                <nav class="flex space-x-4" aria-label="Tabs">
+                    <button onclick="switchTab('framework')" id="tab-framework" class="border-brand-500 text-brand-600 border-b-2 px-3 py-2 text-sm font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-compass"></i> 答題架構與提示
+                    </button>
+                    <button onclick="switchTab('speech')" id="tab-speech" class="border-transparent text-slate-500 hover:text-slate-700 border-b-2 px-3 py-2 text-sm font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-comment-dots"></i> 參考擬答與心智圖
+                    </button>
+                    <button onclick="switchTab('practice')" id="tab-practice" class="border-transparent text-slate-500 hover:text-slate-700 border-b-2 px-3 py-2 text-sm font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square"></i> 我的擬答演練筆記
+                    </button>
+                </nav>
+            </div>
+
+            <!-- 答題框架與提示 -->
+            <div id="content-framework" class="tab-content space-y-6">
+                <!-- 主部三/四部曲引導 -->
+                <div class="bg-brand-50/50 rounded-2xl p-5 border border-brand-100/60">
+                    <h4 class="text-sm font-black text-brand-700 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-signature"></i> 推薦口說結構 (校園行政領導思考模組)
+                    </h4>
+                    <ol id="outline-steps" class="space-y-3 text-sm text-slate-600 leading-relaxed list-decimal list-inside">
+                        <!-- 動態填充 -->
+                    </ol>
+                </div>
+
+                <!-- 關鍵字與高分亮點 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 bg-emerald-50/40 rounded-xl border border-emerald-100/50">
+                        <h5 class="text-xs font-bold text-emerald-800 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-tag"></i> 核心亮點關鍵字 (加分利器)
+                        </h5>
+                        <div id="outline-keywords" class="flex flex-wrap gap-1.5">
+                            <!-- 動態 -->
+                        </div>
+                    </div>
+                    <div class="p-4 bg-amber-50/40 rounded-xl border border-amber-100/50">
+                        <h5 class="text-xs font-bold text-amber-800 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> 主任行政思維提示
+                        </h5>
+                        <p id="outline-tips" class="text-xs text-slate-600 leading-relaxed">
+                            <!-- 動態 -->
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-speech" class="tab-content hidden space-y-6">
+                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-5 sm:p-6 relative">
+                    <div class="absolute top-4 right-4 flex gap-2">
+                        <button onclick="copyToClipboard('draft-text')" class="p-1.5 bg-white text-slate-400 hover:text-slate-600 rounded-lg shadow-sm border border-slate-200 text-xs flex items-center gap-1" title="複製內容">
+                            <i class="fa-regular fa-copy"></i> 複製
+                        </button>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-400 mb-3">
+                        <i class="fa-solid fa-volume-high text-brand-400 mr-1"></i> 標準口述示範稿（已完全落實「我們、合夥人、危機前置與 Slogan」最新答題邏輯）：
+                    </p>
+                    <div id="draft-text" class="text-slate-700 text-sm leading-relaxed space-y-4 whitespace-pre-line max-h-[320px] overflow-y-auto custom-scrollbar pr-2 font-medium">
+                        <!-- 填充擬答 -->
+                    </div>
+                </div>
+
+                <!-- 關聯心智圖大區塊 -->
+                <div class="bg-slate-900 text-white rounded-2xl p-5 border border-slate-800 relative">
+                    <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-2">
+                        <h4 class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-nodes text-brand-500"></i> 行政脈絡心智關聯圖 (虛線箭頭指向中心點 • 支援點擊原題回航)
+                        </h4>
+                        <span class="text-[10px] text-slate-400">跨題型/角色之關聯拓展思維</span>
+                    </div>
+
+                    <!-- 放射心智圖網格 (動態座標與連線) -->
+                    <div class="relative w-full h-[240px] md:h-[280px] bg-slate-950 rounded-xl overflow-hidden flex items-center justify-center">
+                        <!-- 連線 SVG -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" id="mindmap-svg">
+                            <defs>
+                                <marker id="arrow" viewBox="0 0 10 10" refX="36" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b" />
+                                </marker>
+                            </defs>
+                        </svg>
+                        
+                        <!-- 中心節點 (當前題目 / 支援點擊回航) -->
+                        <div id="node-center" onclick="clickCenterNode()" class="absolute z-10 w-24 h-24 md:w-28 md:h-28 rounded-full bg-gradient-to-br from-brand-600 to-brand-700 flex flex-col justify-center items-center text-center p-2.5 border-4 border-amber-500 shadow-xl transition-all duration-300">
+                            <span id="node-center-flag" class="text-[9px] uppercase font-black tracking-wider text-amber-400 animate-pulse">當前本題</span>
+                            <span id="node-center-id" class="text-base font-black font-mono">#01</span>
+                            <span id="node-center-role" class="text-[9px] font-bold text-slate-200 mt-0.5 truncate max-w-full">教務主任</span>
+                        </div>
+
+                        <!-- 周邊關聯節點 1 (Top-Left) -->
+                        <div id="node-sat-1" onclick="switchToQuestion(this.dataset.id, true)" class="node-satellite absolute z-10 cursor-pointer w-20 h-20 md:w-22 md:h-22 rounded-full bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 hover:border-amber-400 transition-all text-center p-1.5 flex flex-col justify-center items-center shadow-lg hover:scale-105" style="top: 8%; left: 8%;">
+                            <span class="text-[8px] font-bold text-slate-400 font-mono">相似#1</span>
+                            <span id="node-sat-1-id" class="text-xs md:text-sm font-black font-mono text-white">#07</span>
+                            <span id="node-sat-1-label" class="text-[8px] md:text-[9px] text-slate-300 line-clamp-2 max-w-full leading-tight mt-0.5">學會樂齡</span>
+                        </div>
+
+                        <!-- 周邊關聯節點 2 (Top-Right) -->
+                        <div id="node-sat-2" onclick="switchToQuestion(this.dataset.id, true)" class="node-satellite absolute z-10 cursor-pointer w-20 h-20 md:w-22 md:h-22 rounded-full bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 hover:border-amber-400 transition-all text-center p-1.5 flex flex-col justify-center items-center shadow-lg hover:scale-105" style="top: 8%; right: 8%;">
+                            <span class="text-[8px] font-bold text-slate-400 font-mono">相似#2</span>
+                            <span id="node-sat-2-id" class="text-xs md:text-sm font-black font-mono text-white">#04</span>
+                            <span id="node-sat-2-label" class="text-[8px] md:text-[9px] text-slate-300 line-clamp-2 max-w-full leading-tight mt-0.5">校友成立</span>
+                        </div>
+
+                        <!-- 周邊關聯節點 3 (Bottom-Left) -->
+                        <div id="node-sat-3" onclick="switchToQuestion(this.dataset.id, true)" class="node-satellite absolute z-10 cursor-pointer w-20 h-20 md:w-22 md:h-22 rounded-full bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 hover:border-amber-400 transition-all text-center p-1.5 flex flex-col justify-center items-center shadow-lg hover:scale-105" style="bottom: 8%; left: 8%;">
+                            <span class="text-[8px] font-bold text-slate-400 font-mono">相似#3</span>
+                            <span id="node-sat-3-id" class="text-xs md:text-sm font-black font-mono text-white">#15</span>
+                            <span id="node-sat-3-label" class="text-[8px] md:text-[9px] text-slate-300 line-clamp-2 max-w-full leading-tight mt-0.5">車禍心理</span>
+                        </div>
+
+                        <!-- 周邊關聯節點 4 (Bottom-Right) -->
+                        <div id="node-sat-4" onclick="switchToQuestion(this.dataset.id, true)" class="node-satellite absolute z-10 cursor-pointer w-20 h-20 md:w-22 md:h-22 rounded-full bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 hover:border-amber-400 transition-all text-center p-1.5 flex flex-col justify-center items-center shadow-lg hover:scale-105" style="bottom: 8%; right: 8%;">
+                            <span class="text-[8px] font-bold text-slate-400 font-mono">相似#4</span>
+                            <span id="node-sat-4-id" class="text-xs md:text-sm font-black font-mono text-white">#21</span>
+                            <span id="node-sat-4-label" class="text-[8px] md:text-[9px] text-slate-300 line-clamp-2 max-w-full leading-tight mt-0.5">本土教育</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 我的擬答演練筆記 -->
+            <div id="content-practice" class="tab-content hidden space-y-4">
+                <div class="space-y-3">
+                    <label class="block text-xs font-bold text-slate-500">本題專屬練習心得 / 大綱手記 (會自動儲存)</label>
+                    <textarea id="practice-note" oninput="savePracticeNote()" rows="8" placeholder="在此寫下您的答題架構、開場切入點，或預計引用的學校實例。例如：「我們學校有推動課後扶助，可以用在輔導主任的情境答題中...」" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                    <p class="text-xs text-slate-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-cloud-arrow-up text-emerald-500"></i> 心得已安全儲存於您的瀏覽器本機。
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bg-gradient-to-br from-slate-900 to-brand-700 text-white rounded-3xl p-6 shadow-lg border border-slate-700/60 relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+                <i class="fa-solid fa-robot text-9xl"></i>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-400">
+                        <i class="fa-solid fa-brain text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-base flex items-center gap-2">
+                            AI 智慧溝通教練
+                            <span class="text-[10px] bg-slate-800 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono">
+                                Gemini Flash 2.5
+                            </span>
+                        </h4>
+                        <p class="text-xs text-slate-300">針對當前題目，生成深度口試分析與情境改寫</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button id="btn-ai-prompt" onclick="askAiCoach('framework_and_draft')" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 active:scale-95 text-slate-950 font-bold text-xs rounded-xl transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-magic"></i> 智慧擬答
+                    </button>
+                    <button id="btn-ai-judge" onclick="askAiCoach('judge_questions')" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 font-bold text-xs rounded-xl transition-all border border-slate-700 flex items-center gap-1.5">
+                        <i class="fa-solid fa-question"></i> 評委提問
+                    </button>
+                    <button id="btn-ai-short" onclick="askAiCoach('short_mode')" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 font-bold text-xs rounded-xl transition-all border border-slate-700 flex items-center gap-1.5">
+                        <i class="fa-solid fa-compress"></i> 1.5M精簡版
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI 回應容器 -->
+            <div id="ai-response-box" class="hidden bg-slate-950/40 rounded-2xl border border-slate-800 p-4 max-h-[300px] overflow-y-auto custom-scrollbar text-sm text-slate-200">
+                <div id="ai-response-inner" class="space-y-4 leading-relaxed prose prose-invert max-w-none">
+                    <!-- AI 動態回答 -->
+                </div>
+            </div>
+            
+            <p id="ai-notice" class="text-[11px] text-slate-400 mt-2">
+                註：此功能完全對接校園行政最新口說指標：嚴格遵循「以我們代表學校、家長是合夥人、危機處理先處理再究責、強大Slogan」之卓越標準。
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 mt-12 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <p>© 115年國小主任儲訓班校園溝通表達題庫研習模擬系統</p>
+        <div class="flex gap-4">
+            <span class="hover:text-white transition-colors">致敬全體戮力於校園和諧的準主任們</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 嚴格落實：
+    // 1. 危機處理：以「我們」發言，新聞稿格式（定義問題與細節 -> 先處理危機 -> 不先究責 -> 家長合夥人防線 -> 結尾 Slogan）
+    // 2. 致詞宣導：宣講對象定義清楚，融入「家長是教育的合夥人」，最後搭配震撼力 Slogan
+    const database = [
+        {
+            id: 1,
+            role: "教務主任",
+            category: "致詞勉勵",
+            title: "您是教務主任，請於期初第一次家長代表大會，代表學校致詞。",
+            outline: [
+                "表達誠摯歡迎與謝意：感謝家長合夥人百忙之中蒞臨，共同關心孩子學習與校務發展。",
+                "宣示教育理念：我們致力於提供一個安全、溫馨的學習環境，深信「教育是靈魂的點亮而非木桶的灌滿」。",
+                "匯報過去亮點佳績：感謝團隊與家長支持，過去在教學卓越、特優教師、全國語文競賽等斬獲非凡。",
+                "攜手建立「親師生鐵三角」：家長是我們無可取代的『教育合夥人』，新學期我們攜手並進。"
+            ],
+            keywords: ["教育合夥人", "全人發展", "行政支持", "教學卓越", "鐵三角共構"],
+            tips: "致詞要兼顧感性溫馨與專業辦學。必須強調『家長是教育的合夥人』，以我們代替我，展現學校行政的大局觀與專業高度。",
+            draft: `會長、副會長，以及在座的各位委員、家長合夥人們，大家好！
+
+今天非常榮幸，代表我們學校，向在座最支持教育的夥伴們致上最誠摯的感謝。首先，我們感謝各位家長代表能夠抽出寶貴的時間，參加我們新學年度第一次家長代表大會。
+
+在我們學校的教育願景中，我們始終秉持一個核心信念：【家長是教育無可取代的合夥人】。學校是一艘航向未來的教育之船，老師是划槳的主力，而各位家長，就是我們最溫暖的順風。唯有親師緊密攜手，孩子才能在安全、適性的海洋中健康翱翔。
+
+過去的一年，在各位合夥人與我們教師團隊的共同努力之下，我們學校在教學卓越、全國語文競賽特優等多項評選中均榮獲大獎。這不僅是學校的榮耀，更是親師攜手的最美結晶。新學年，我們教務團隊將持續引進AI教學輔助工具，提升課堂專注、精進特色課程。
+
+讓我們持續建立堅不可摧的「親師生鐵三角」。在接下來的日子裡，我們學校將與各位合夥人並肩同行，讓每一位孩子都能在充滿愛的環境中綻放天賦！
+
+最後，送給在座各位一席我們共同的期許：
+「親師攜手，點亮孩子的未來；我們用愛，灌溉教育的溫暖！」
+謝謝大家！`
+        },
+        {
+            id: 2,
+            role: "輔導主任",
+            category: "致詞勉勵",
+            title: "您是輔導主任，請於期初學校志工大會，向全體志工致詞。",
+            outline: [
+                "由衷感謝志工付出：志工是學校最強大的後盾，用無私奉獻溫暖校園的每個角落。",
+                "輔導工作的點線面串聯：結合導護、圖書、輔導等各小組志工，建構嚴密校園支持網絡。",
+                "共同攜手守護生命：志工如同學生的隱形守護天使，協助學校發掘生活或情緒上有需求的孩子。",
+                "支持與回饋：承諾輔導室隨時提供增能培訓、心靈茶會，讓志工在付出中也收穫成長。"
+            ],
+            keywords: ["隱形天使", "校園守護網", "無私奉獻", "教育合夥人", "增能回饋"],
+            tips: "輔導主任的角色應彰顯『溫暖傾聽、攜手陪伴』，志工是輔導預警系統極佳的延伸點，致詞應著重於感恩與親師合作的價值。",
+            draft: `各位親愛的志工夥伴，大家早安、大家好！
+
+今天非常榮幸能代表輔導室，在我們新學期的志工大會上向大家致上最深切的謝意。有人說，學校像是一艘大船，老師是划槳的人，而各位志工夥伴，就是那一股在後方默默推動大船穩健前行的溫暖海風。
+
+在輔導工作「預警」與「關懷」的網格裡，導師的視角往往有其局限。而在座的各位大哥大姐，不論是在早晨的十字路口、安靜的圖書館，還是在諮商室的一角，各位溫暖慈祥的微笑、耐心的傾聽，往往能第一時間發決孩子生活與情緒上的轉變。你們是孩子心中最信賴的「隱形守護天使」。
+
+輔導室也承諾，我們絕對是大家最堅實的靠山。新學期，我們不只提供各位付出的舞台，更為大家規劃了「家庭親職、社會心理、輔導知能」等專業成長增能研習，讓大家在陪伴學童的旅程中，自己也能收穫心靈的富足。
+
+讓我們攜手並進，共同用愛織成一張密不透風的校園安全守護網，感謝大家！`
+        },
+        {
+            id: 3,
+            role: "輔導主任",
+            category: "致詞勉勵",
+            title: "您是輔導主任，請於新住民親子成長活動營開幕時，代表學校致詞。",
+            outline: [
+                "文化多元共融的真諦：每種文化都是獨特種子，在尊重多元的校園綻放最美花朵。",
+                "營隊核心價值：安排美食、手作、童玩，增進親子親職互動，培養欣賞差異的國際素養。",
+                "學校輔導支持具體策略：開設母語選修課程、鏈結社會福利資源、通譯媒合，提供全方位支持系統。"
+            ],
+            keywords: ["多元共融", "親子互動", "國際素養", "文化自信", "生活與學習支持"],
+            tips: "強調『跨文化優勢』而非弱勢。輔導主任致詞要展現出溫暖包容、尊重差異、以及具體提供資源接住每個新住民家庭的行政決心。",
+            draft: `各位家長、親愛的小朋友，大家早。
+
+每一種文化都是一顆獨特的種子，在多元共融的校園裡，都能綻放出最美麗的花朵。今天非常高興看到這麼多家庭齊聚一堂，參加我們的新住民親子成長活動營。這不僅是一場學習的盛宴，更是展現我們跨文化魅力的重要舞台。透過本次成長營，規劃各國傳統美食手作、童玩體驗與節慶文化分享。增進新住民家庭的親職互動，從日常體驗中培養尊重差異、欣賞多元的國際素養。
+
+輔導室也積極推動新住民子女母語傳承計畫，學校開設多元母語選修課程。我們鼓勵孩子將跨文化的背景轉化為獨特的國際競爭力，在校園中辦理多元文化發表，建立孩子的文化自信心。
+
+積極鏈結在地新住民家庭服務中心、民間公益團體與新住民通譯資源。建立長期且綿密的在地生活與學習支持系統，提供親職教育諮詢、課後輔導媒合，全方位接住每一個家庭。
+
+相互欣賞，就能共學共成長。讓我們在這次的營隊中，用愛跨越語言，用理解串聯彼此。預祝本次活動營圓滿成功，大家收穫滿滿、幸福滿滿！`
+        },
+        {
+            id: 4,
+            role: "主任",
+            category: "致詞勉勵",
+            title: "明年10月學校欣逢60週年校慶，畢業校友發起成立校友會，您是主任，代表學校出席第1次發起人籌備會，應邀會中致詞。",
+            outline: [
+                "致敬傑出校友傳承：感謝校友對母校深厚情感與支持，六十年耕耘培育各界人才。",
+                "校友會成立的多重意義：不只是聯絡情感的平台，更是整合專業與社會資源支持學校發展的新起點。",
+                "展望六十週年攜手合作：邀請校友會參與校史收集、傑出表揚、職涯分享，共創永續傳承。"
+            ],
+            keywords: ["六十載春華秋實", "薪火相傳", "永續發展", "最強後盾", "資源凝聚"],
+            tips: "站在學校永續經營的角度，感謝校友，並說明校友會對學弟妹榜樣與典範傳承的重要性。",
+            draft: `各位發起人、各位傑出校友、各位貴賓，大家午安，大家好！
+
+今天非常榮幸代表學校參加校友會第一次發起人籌備會。首先，我要代表校長及全體師生，向所有熱心投入校友會籌備工作的校友們，表達最誠摯的感謝與敬意。因為有各位對母校的關心與支持，才能促成今天這場具有歷史意義的聚會。
+
+明年適逢本校創校六十週年，六十年來，學校培育了一屆又一屆優秀人才，無論在教育、醫療、企業、公職或各行各業，都有許多校友發光發熱， these 成就不僅是校友個人的榮耀，更是母校最珍貴的資產。
+
+校友會的成立，不只是聯繫情感的平台，更是母校與校友攜手合作的新起點。透過校友會，我們可以凝聚校友情誼，傳承學校精神，也能整合校友的人才、專業與資源，共同支持學校發展，提供學弟妹更多學習機會與典範，讓教育的力量持續向下扎根、向外延伸。
+
+未來，學校也期待與校友會建立密切且長久的夥伴關係。無論是六十週年校慶系列活動、校史資料蒐集、傑出校友表揚、職涯分享、社會服務 or 校務發展，我們都誠摯邀請各位校友共同參與，攜手打造一個世代傳承、永續發展的校友平台。
+
+最後，再次感謝各位校友對母校的深厚情感與無私付出。相信在大家共同努力下，校友會一定能順利成立，也必將成為學校最堅強的後盾。
+
+敬祝今天的籌備會圓滿成功，祝福各位身體健康、事業順利、家庭幸福！謝謝大家！`
+        },
+        {
+            id: 5,
+            role: "學務主任",
+            category: "致詞勉勵",
+            title: "您是學務主任，請於教師晨會時，向全體教師表達學校代表本市，參加全國交通安全教育比賽的意義價值，並有效糾合意志、全力準備之勉勵。",
+            outline: [
+                "破題點出榮譽：代表本市參賽，代表我校交通安全教育扎實，全體同仁與有榮焉。",
+                "轉化行政壓力為核心價值：參賽不只是看指標，而是檢視我們天天守護孩子通學安全的重大工程。",
+                "有效簡化減負策略：學務處主導架構，各學年協助亮點融入，行政全力支援，不給第一線增壓。",
+                "精神激勵與號召：展現團隊默契，齊心協力，守護路口、教育孩子，這是一份功功德，更是我們的承諾。"
+            ],
+            keywords: ["榮譽共感", "生命第一", "行政減負", "集體意志", "交通安全金安獎"],
+            tips: "此為內部凝聚意志。學務主任應傳達出：『這不是行政折磨，而是對生命守護的專業肯定』，並給予具體減負承諾以平息反彈心理。",
+            draft: `各位優秀的教師夥伴，大家早安：
+
+今天利用教師晨會，學務處要向大家宣布一個極具意義的重大榮譽：我們學校正式獲選代表本市，參加本年度的「全國交通安全教育比賽（金安獎）」。
+
+這項殊榮，不是行政交辦的負擔，而是對各位同仁長期以來，風雨無阻在路口、在班級、在聯絡簿裡守護學童安全之「生命教育工程」的最直接肯定。比賽的最高目標，是透過這次參賽契機，再次系統化體檢我們的通學步道、交通導引與親師聯防機制，不留任何一處危險盲區。
+
+學務處理解老師們的教學重擔，我們已擬定「行政全責支撐、教學輕量融入」計畫。所有的文書填報、指標建檔都由學務處主導，老師們只需在日常教學、班會中適時帶入人本交通理念。這不是紙上談兵，裝備齊全，這更是我們守護每一個珍貴生命承諾的集體意志展現。
+
+讓我們攜手合作、共創榮耀，讓安全成為本校最亮的品牌！謝謝老師。`
+        },
+        {
+            id: 6,
+            role: "教務主任",
+            category: "致詞勉勵",
+            title: "您是教務主任，請向即將對外參加全國國語文競賽教師與學生團隊，進行行前鼓勵。",
+            outline: [
+                "致上最深敬意：感謝指導老師日夜辛勞付出、參賽學生堅持不斷的淬鍊學習。",
+                "強調學習歷程的價值：台上一分鐘，台下十年功。無論結果如何，這段磨礪已將大家打造成最棒的珍珠。",
+                "舒緩得失心壓力：以平常心出發，舞台是你們展現熱愛語文的遊樂場，展現最好自我即是奪金。",
+                "行政後盾承諾：教務處備妥全套後勤與加油物資，學校全體師生靜候大家綻放光芒。"
+            ],
+            keywords: ["淬鍊成長", "卓越歷程", "平常心展能", "後勤奧援", "語文之光"],
+            tips: "語文競賽行前重在『降溫（降低焦慮）』與『保溫（保持熱情）』。教務主任應著重於肯定指導老師及肯定學生刻苦訓練的歷程。",
+            draft: `各位優秀的指導老師、以及我們最優秀的語文選手們，大家午安：
+
+明天，大家就要代表學校出征全國國語文競賽。看著各位選手亮眼的雙眼與自信的神情，我心中滿是感動與驕傲。
+
+這段期間，為了準備演說、朗讀、寫字及字音字形，指導老師犧牲了無數個中午與假日，手把手調整每一個發音與筆畫；而我們的選手更是克服了枯燥的練習，不斷自我挑戰。我想告訴大家：「台上一分鐘，台下十年功。」在這個自我淬鍊、追求極致的歷程中，你們早已蛻變成最閃耀的語文之光。
+
+比賽的舞台不是冰冷的戰場，而是你們展現文字之美、發揮平時底蘊的遊樂場。請卸下得失心，用最專注且平靜的心情，去享受在台上發光的那個瞬間。
+
+教務處已經準備好了所有的交通、餐飲與加油物資，全校千名師生都是你們最強的後盾。祝福大家展現自我、凱旋而歸！`
+        },
+        {
+            id: 7,
+            role: "輔導主任",
+            category: "致詞勉勵",
+            title: "您是輔導主任，參加於校內舉辦的社區樂齡學習活動，代表學校致詞。",
+            outline: [
+                "熱烈歡迎銀髮長輩：代表全體師生歡迎長輩，強調活到老學到老是終身學習的典範。",
+                "社區與校園的有機連結：學校不僅培育國家幼苗，更是社區學習的文化核心樞紐。",
+                "介紹精彩多元課程：豐富的手作、健康、科技應用課程，讓長輩樂活學習、心靈不老。",
+                "感恩志工與團隊：感謝所有籌備工作人員與志工奉獻，祝願活動圓滿成功。"
+            ],
+            keywords: ["終身學習", "樂齡樂活", "社區共融", "文化樞紐", "銀髮典範"],
+            tips: "展現熱誠貼心、熱情親和。多使用口語化的歡迎和祝福，彰顯學校融入社區、關愛長者的情懷。",
+            draft: `各位長官、嘉賓、長輩及社區的朋友們：大家好！
+
+我是輔導主任，非常高興今天能夠參加這次由我們學校舉辦的社區樂齡學習活動。首先，請允許我代表學校全體師生，向各位的到來表示最熱烈的歡迎和最誠摯的問候！
+
+我們深知，學習是終身的事業，無論年齡大小，學習都能帶給我們無限的樂趣 and 成長的機會。今天的活動正是為了讓我們的長輩們能夠繼續在學習中找到樂趣，提升自我，並且與社區中的朋友們互相交流，共同進步。
+
+在這裡，我們為大家準備了豐富多彩的課程和活動，不僅有健康講座、手工藝製作、音樂欣賞，還有科技應用的基礎課程，希望這些活動能夠滿足大家的興趣 and 需求，讓每一位參與者都能有所收穫。
+
+最後，我要感謝所有為這次活動付出辛勤努力的工作人員和志工朋友們，正是有了你們的無私奉獻，才讓這次活動得以順利舉行。
+
+希望各位長者在這裡能夠學有所獲，樂在其中。
+
+學校將繼續致力於推動樂齡學習活動，與社區各界共同努力，為長者們創造更多學習和交流的機會。希望大家能夠多多支持、積極參與，讓我們的社區變得更加美好、溫馨。
+
+再次感謝大家的參與，祝願我們的社區樂齡學習活動圓滿成功，祝願各位長輩身體健康，生活愉快！
+
+謝謝大家！`
+        },
+        {
+            id: 8,
+            role: "學務主任",
+            category: "致詞勉勵",
+            title: "您是學務主任，請向全體六年級師生進行畢業旅行行前致詞。",
+            outline: [
+                "期待學習與美好回憶：祝賀大家迎來國小生涯最精彩的集體回憶旅程。",
+                "安全是回家的唯一路徑：要求遵守團體紀律、注意交通安全、飲食安全、以及不脫隊原則。",
+                "生活教育的實踐：保持禮貌、愛護飯店及景區設施設備，展現本校優質氣質好公民形象。",
+                "團隊關懷共好：同班同儕相互照應，不讓任何一個同學孤單，共同寫下最棒的回憶。"
+            ],
+            keywords: ["安全第一", "生活教育", "集體回憶", "榮譽公民", "同儕關懷"],
+            tips: "畢旅行行前致詞，語調要輕快且堅定。務必傳達兩大主軸：『盡情創造回憶』與『紀律安全不可退讓』。",
+            draft: `親愛的全體六年級同學們、以及辛苦帶班的老師們，大家早安：
+
+再過一小時，大家期盼已久的畢業旅行就要正式啟程了！這是大家六年國小生涯中，最精彩、最值得珍藏的一場集體回憶。
+
+在這裡，學務處要送給大家三個「行李打包密碼」：
+
+第一，【安全是回家的唯一路徑】：不論在遊樂園、遊覽車上還是飯店內，都要嚴守「三人同行、不脫隊」原則。注意飲食衛生，聽從師長和隊輔的指引，安全出發、平安回家。
+
+第二，【生活教育的移動教室】：我們踏出校門，一言一行都代表著學校。在飯店保持公德心、在景點遵守秩序不喧嘩，展現本校優雅、自律的好公民氣質。
+
+第三，【同儕共好、一個都不少】：這趟旅程，請多關心身邊平常比較安靜的同學，主動邀請他合照、共餐。
+
+祝福大家帶著滿滿的歡笑、收穫豐碩的回憶，我們快樂出發！`
+        },
+        {
+            id: 9,
+            role: "學務主任",
+            category: "宣導",
+            title: "您是學務主任，請於朝會時，向全體師生進行安全健康上網及網路使用不當行為宣導。",
+            outline: [
+                "對象定義與故事切入：針對小學生，以『網路怪獸與視力防護』故事切入，加強其能聽懂的語言。",
+                "健康上網具體指引：傳授 3010 護眼法則（用眼30分鐘，休息10分鐘），重視生活實踐。",
+                "自律網路公民防線：引導『三不原則』——不霸凌、不隨意散布、不暴露個資，並宣布『我們學校』是孩子最強後的輔導依靠。",
+                "合夥人協同與Slogan：呼籲家長合夥人於家庭端落實健康上網約定。Slogan：『自律上網，健康翱翔；我們守護，安心成長！』"
+            ],
+            keywords: ["自律上網", "3010健康護眼", "教育合夥人", "資訊素養", "行政支持網"],
+            tips: "朝會宣導宣講對象為國小學生，語氣須充滿親和力、生活化、重口訣與行動指南，並融入家長合夥人理念。",
+            draft: `各位親愛的小朋友、各位老師，大家早安！我們是守護校園安全的學務團隊，我是學務主任。
+
+小朋友們，今天主任想要問問大家，回家之後是不是都好喜歡點開平板跟手機看影片、玩遊戲呢？在精彩的網路世界裡，我們一定要開啟兩大「自律魔法」，才能玩得既快樂又安全。
+
+第一個魔法是【3010護眼魔法】：
+眼睛是我們探索世界的視窗，大家要記得，每使用手機或平板30分鐘，就一定要讓眼睛休息10分鐘。下課的時候，多到操場看看遠方的綠色大樹，這才是最聰明的科技小達人！
+
+第二個魔法是【網路人身防護罩】：
+我們在網路上打字說話，要像在教室裡一樣溫柔有禮貌。請大家牢記「三不原則」：
+不嘲笑他人（拒絕網路霸凌）、不亂傳別人的照片或八卦、不隨便給出自己的名字跟家裡地址。
+
+家長是我們教育最棒的合夥人，我們也已經與各位爸爸媽媽約定好，晚上在家會共同陪伴大家實施「關機靜心時間」。
+
+如果任何小朋友在網路上感到害怕、或遇到不認識的人問你奇怪的問題，請不要驚慌，我們學校的導師與學務處、輔導室永遠都是大家最堅強的靠山！
+
+讓我們一起大聲呼喊我們今天的自律口號：
+「自律上網，健康翱翔；親師守護，安心成長！」
+謝謝大家！`
+        },
+        {
+            id: 10,
+            role: "總務主任",
+            category: "宣導",
+            title: "您是總務主任，請於學生朝會宣導愛惜公物的重要性及運動器材、兒童遊樂設施和學校各項設備的正確使用方式。",
+            outline: [
+                "公物為全民資產：說明學校桌椅、遊樂場與運動器材是全校共享的重要公共財產。",
+                "安全與正確使用三原則：A. 運動器材借用依指引、放定位；B. 兒童遊樂設施重安全、不推擠；C. 教室與水電設備重節約、不塗鴉。",
+                "公民素養與愛護精神：多一份愛護，下一位使用者就多一份安全與舒適。主動通報修繕是校園主人的表現。"
+            ],
+            keywords: ["愛護公共財產", "安全使用", "公民責任感", "節能減耗", "主動報修通報"],
+            tips: "總務主任要將『生硬的設備管護』包裝成『校園小主人公民素養』，教育學生珍惜資源、遵守秩序的重要性。",
+            draft: `各位老師、各位同學，大家早安！ 
+
+今天想和大家分享一個和我們每天生活息息相關的主題，那就是「愛惜公物，安全使用校園設備。」我們每天在學校上課、運動、遊戲，使用的桌椅、圖書、球具、遊樂設施、飲水機、廁所及各項教學設備，都是全校師生共同使用的重要資源，也是學校投入經費建置的公共財產。如果大家都能珍惜愛護，慢工出細活地呵護它們，不僅能延長設備的使用年限，也能讓更多同學享有安全、舒適的學習環境。
+
+首先，請大家正確使用運動器材。借用球具、跳繩或其他器材時，要依照老師指導使用，不嬉鬧、不亂丟、不故意破壞，使用完畢後也要確實歸還、放回定位，方便下一位同學使用。
+
+第二，安全使用兒童遊樂設施。遊戲時請遵守使用規則，不推擠、不逆向攀爬、不做危險動作，看到設施有損壞或異常，也要立即向老師反映，避免發生意外。
+
+第三，珍惜學校各項設備. 教室桌椅不要塗鴉刻字，門窗要輕開輕關，飲水機、水龍頭及冷氣、電燈等設備，使用後記得隨手關閉，不浪費水電，共同珍惜有限的資源。
+
+同學們，愛惜公物，不只是為了節省學校經費，更是一種責任感與公民素養的展現。當我們願意多一分愛護，就能讓下一位使用的人也享有安全、完善的設備；當我們願意多一分珍惜，就能共同打造乾淨、整潔、安全的校園。
+
+如果大家發現設備故障、器材損壞或有安全疑慮，也請立即向老師或總務處反映，讓學校能及時修繕，避免危險發生。
+
+最後，希望大家從今天開始，把愛惜公物變成一種習慣，讓我們一起維護美麗、安全的校園。 送給大家一句話：「愛惜公物一小步，文明校園一大步；正確使用、安全第一，人人都是校園的小主人。」謝謝大家！`
+        },
+        {
+            id: 11,
+            role: "學務主任",
+            category: "宣導",
+            title: "您是學務主任，請於教師晨會時，向全體教師宣導正向管教的意涵及實施策略。",
+            outline: [
+                "同理第一線重擔：身分切入，明確宣示『我們行政團隊是老師的最強後盾』，安撫教師焦慮。",
+                "正向管教三大錦囊：介紹「低聲效應」、「班級冷靜緩衝區」及「具體行為引導」等實務操作策略。",
+                "合夥人信任橋梁：引導老師將家長視為『教育合夥人』，建立預警式親師溝通，化阻力為助力。",
+                "有力 Slogan 凝聚意志：以『行政多用心，教師更專心，家長最安心！』激勵全員。"
+            ],
+            keywords: ["正向管教", "教師支援", "合夥人信任", "親師生共好", "溝通橋梁"],
+            tips: "教師晨會宣導對象為「全體教師」。應極力站在同理與支持立場，用教師聽得懂的『班務語言』，承諾行政支援，避免說教。",
+            draft: `各位專業、溫柔且辛苦的教師夥伴們，大家早安。我們是學務行政團隊，我是學務主任。
+
+教導孩子是一門高深的藝術，我們非常理解第一線老師平時要面對繁重的教學與班級經營，壓力非常巨大。今天我們利用晨會，想和大家分享如何透過「正向管教」與「親師合夥」來降低日常班務摩擦。
+
+首先，我們行政團隊向大家鄭重承諾：【行政隨時是老師最堅實的靠山，遭遇難管個案或親師衝突，我們絕不讓老師孤軍面對】。
+
+在班級經營中，我們推薦三大實用技巧：
+第一、是【低聲管教】：當學生情緒高漲時，我們刻意放慢語速、降低音量，能有效化解對立。
+第二、是【設置班級冷靜區】：提供親師生彼此喘息、冷靜的心理緩衝空間。
+第三、是【啟動合夥人機制】：家長是我們教育最珍貴的合夥人。當孩子出現偏差預警時，我們主動、透明地與家長合夥人懇談，尋求家庭教育的協同支持。
+
+只要親師共同在同一個航道上，班級管教就不再是老師一個人的重擔。
+
+最後，讓我們全體行政與教師一齊攜手努力：
+「行政多用心，教師更專心，家長最安心！」
+謝謝大家，有你們真好！`
+        },
+        {
+            id: 12,
+            role: "學務主任",
+            category: "宣導",
+            title: "您是學務主任，因應教育部最新規範，學校即將實施全新的「校園行動載具（手機）管理規範」，請在家長代表大會上向家長說明新制重點與配合事項。",
+            outline: [
+                "說明政策推行背景：因應教育部指引、提升課堂專注、維護視力與減少網路沈迷。",
+                "新制三大重點：一、定點妥善保管(晨讀收齊集中管理)；二、合理規範使用(教學目的方可啟用)；三、例外通報申請(緊急狀況使用規範)。",
+                "期待親師協力配合：希望家長支持，不在上課期間撥打孩子手機；教導孩子建立科技自主性。",
+                "友善溝通保證：有任何親師生溝通落差，學校皆會秉持教育輔導原則，不造成對立。"
+            ],
+            keywords: ["自律使用", "科技防迷", "親師共同約定", "行政定點保管", "數位好公民"],
+            tips: "面對家長，要將手機禁令包裝成『培養孩子自主管理的數位好公民教育』，並提供暢通的緊急聯繫管道，消弭家長的安全焦慮。",
+            draft: `各位家長代表、委員，大家好：
+
+隨著行動科技日益普及，教育部頒布了最新的行動載具使用指引。為了維護課堂的專注度、保護視力並防制孩子過度沉迷網路，學校將於新學期實施全新的「校園行動載具管理規範」。
+
+新制的運作重點有三點：
+第一，【晨讀收齊，集中保管】：每天早自習，班長會協助收齊全班手機，統一放置於教導處配置的專用安全保管箱。
+第二，【合理因應教學】：除非該節課老師因應自主學習或數位教具目的、宣布可以啟用，否則手機在校期間一律保持關機。
+第三，【緊急聯繫管道】：若家長有緊急要務，請直接撥打學校總機、或聯繫教導處及各班導師。我們有專人會在第一時間通知孩子。
+
+家長是學校最重要的合夥人。我們希望家長能與我們站在同一個方向，晚上共同與孩子約定在家使用手機的時限。讓我們一起攜手培養孩子的科技自主力，引導孩子成為一個優質的數位好公民。謝謝各位。`
+        },
+        {
+            id: 13,
+            role: "學務主任",
+            category: "宣導",
+            title: "您是學務主任，媒體報導學生使用電子菸的情事頻傳，請於朝會時，向全體師生加強電子菸危害與菸害防制宣導。",
+            outline: [
+                "生活提問導入：以糖果、彩色筆酷炫外觀等包裝誘惑破題，引發學生警惕。",
+                "破解三大迷思：一、並非只是水蒸氣，是致命化學氣膠；二、富含尼古丁，成癮性極強危害發育；三、菸害防制法明文禁用，帶它即是違法。",
+                "呼籲防毒警覺：警惕偽裝糖果、喪屍毒品等滲透，拒絕誘惑。",
+                "勇於檢舉求援：若在校園或周邊發現有人販賣、誘騙使用，立刻告知師長。"
+            ],
+            keywords: ["拒絕菸害", "尼古丁成癮", "化學氣膠危害", "菸害防制法規範", "健康新世代"],
+            tips: "朝會宣導，多用具象化譬喻（如『肺部卡果凍』、『喪屍行為』），貼近小學生的生活理解，深化防制印象。",
+            draft: `各位小朋友、老師早安。今天主任有一件事要來跟大家分享。
+
+如果有人拿一顆外表包裝得很漂亮、聞起來有草莓味或香草味的糖果給你，你敢吃嗎？（依據學生反應），敢吃為什麼？不敢吃為什麼？很漂亮又可愛、有甜甜的香味為什麼不敢吃？嗯~可能擔心有不好的東西。
+
+「最近新聞常常報導一種叫做『電子菸（或稱電子霧化器）』的東西。大家有聽說嗎？它常常被做成很酷炫的隨身碟、彩色筆，甚至是玩具的形狀，聞起來還甜甜的。這裡有幾題關於電子菸的問題，主任來問問大家：
+
+問題一：抽電子菸時產生的煙霧沒有危害？
+真相：那不是水蒸氣，是會傷害肺部的化學氣膠！吸進去會讓你的肺像卡了果凍一樣，讓你運動時會喘不過氣。
+
+問題二：它是不是菸，會不會上癮？
+真相：它裡面藏著高度成癮的成分—尼古丁。只要吸了，你的大腦就會被它控制，變得容易生氣、上課無法專心，功課和運動表現都會變差。甚至被不法分子加入電子菸彈中。吸食後會出現手腳顫抖、身體無法站直、像喪屍般扭曲的行為，具有極高且迅速的成癮性，甚至可能導致呼吸衰竭死亡。 
+
+問題三：這很酷，長大就可以吸？
+真相：根據我們國家的法律《菸害防制法》，任何製造、輸入、販賣、供應、展示、廣告及使用電子煙的行為皆屬違法。電子菸是「全面禁止」的。帶它、賣它、吸它都是違法的喔！
+
+為了保護我們身體健康請大家了解並拒絕使用喔！`
+        },
+        {
+            id: 14,
+            role: "學務主任",
+            category: "宣導",
+            title: "您是學務主任，面臨目前 MeToo 事件頻上新聞版面，請於朝會時，向全體師生進行性別平等教育宣導。",
+            outline: [
+                "破題與同理心引導：以尊重、同理出發，引導學生理解每個人身體都是自主且神聖的。",
+                "身體界線與尊重他人：教導明確的身體界線觀念。不論性別、熟識程度，未經同意不得有任何碰觸或不雅言語。",
+                "勇敢說不與適時求助：如果不舒服，要大聲說不（Stop）、立刻離開（Go）、勇敢告訴信任的大人（Tell）。",
+                "申訴與保護機制：承諾學務處與學校絕不寬貸任何侵犯，必定落實通報、嚴密保護受害學生隱私。"
+            ],
+            keywords: ["身體自主權", "MeToo運動反思", "性別平等教育", "保護安全機制", "尊重彼此差異"],
+            tips: "必須把新聞事件化為教育契機。學務主任需展現保護孩子的魄力，明確重申身體紅線，並以『溫柔堅定』的語言給予安全求援承諾。",
+            draft: `親愛的全校小朋友、各位老師，大家早安：
+
+最近，新聞上頻頻出現「MeToo」這個詞，這代表許多人在過去受到了不舒服的身體對待，決定勇敢地說出來。這也是我們每個人檢視身體自主與尊重他人尊嚴的最佳契機。
+
+主任要告訴大家：你的身體是你神聖且不可侵犯的堡壘，同樣地，別人的身體也是如此。尊重，不是口號，而是具體的界線：
+第一，【沒得到同意，就是不可以】：不論是多熟的同學、甚至是長輩，如果未經你同意要觸碰你，你都有權力拒絕。同樣的，我們也絕對不能隨便拉別人的衣服、碰觸別人的隱私或隨意開玩笑。
+第二，【記住 Stop, Go, Tell 身體自救法】：如果有人讓你感到任何不安全或不舒服，大聲說「不要觸碰我」(Stop)，立刻朝安全、人多的地方離開(Go)，然後勇敢地告訴家長、導師或學務處(Tell)。
+
+學校已建立了完善的兒少保護與性平申訴管道，我們的通報與保密機制會24小時嚴密保護每位說出秘密的孩子。我們絕不容忍任何校園侵害，我們會做你最堅實的靠山！謝謝大家。`
+        },
+        {
+            id: 15,
+            role: "輔導主任",
+            category: "宣導",
+            title: "您是輔導主任，請於朝會時，針對媒體報導，學校附近放學期間發生重大車禍事件，向全校師生進行安全教育及生命教育宣導。",
+            outline: [
+                "宣講對象明確化：針對幼小學生，語調放緩放輕，以『安撫受驚嚇心靈』與『交通紅綠燈精靈』為主題，進行高感性宣導。",
+                "定義當下狀態：明確定義雖然意外發生了，但此時此刻在學校，『我們大家』都非常安全。",
+                "傳授實用安心口訣：閉眼深呼吸，雙手環抱自我，並宣告輔導室永遠為孩子們敞開大門。",
+                "教育合夥人共同支持與Slogan：透過親師聯防，邀請家長合夥人共同落實守候。Slogan：『珍愛生命，步步留心；親師攜手，安心前行！』"
+            ],
+            keywords: ["情感撫平", "生命教育", "交通安全", "安心擁抱", "教育合夥人"],
+            tips: "此宣導宣講對象是「全校小學生」。語氣必須極度柔和、溫暖、消弭恐懼，注重將交通防護轉為溫暖的生命教育。",
+            draft: `各位老師、還有我們最心愛、最可愛的小朋友們，大家早安。我是輔導主任。
+
+昨天，在我們學校附近的馬路上發生了一起令人難過的交通意外。可能有些小朋友在電視上看到了畫面，或者聽到了爸爸媽媽在討論，心裡覺得怪怪的、有些害怕、緊張，甚至睡不著。
+
+主任要在這裡，代表我們全體老師溫柔地告訴大家：【沒關係，感到害怕是正常的。但此時此刻，我們全校師生都安安全全地聚在這裡，有老師們陪伴，我們現在非常安全。】
+
+在每天上下學的路上，我們每個人都是守護生命的安全小精靈。過馬路時，我們要跟身邊的朋友手牽手、做到「停、看、聽」，絕對不要一邊看著地板、一邊奔跑，抬起頭注意轉彎的大卡車叔叔。這不僅是自律，更是我們珍惜生命的最好表現。
+
+如果這幾天，你閉上眼還是會覺得緊張、胸口悶悶的，主任教大家一個「安心魔法」：
+請試著將我們的雙手合抱在胸前，給自己一個大大的「蝴蝶擁抱」，跟主任一起深深吸一口氣……再慢慢吐出所有的害怕。
+
+家長是我們最信賴的教育合夥人，我們也已聯絡家長，在上下學的路上，共同陪伴守候大家。輔導室的信箱與大門也永遠為每位小朋友敞開，有心事隨時來找我們傾聽。
+
+最後，讓我們把今天的安全魔法化作一句話：
+「珍愛生命，步步留心；親師攜手，安心前行！」
+祝福全體親師生，平安健康。`
+        },
+        {
+            id: 16,
+            role: "輔導主任",
+            category: "宣導",
+            title: "您是輔導主任，請於導師會報時，向全體導師宣導脆弱家庭辨識、關懷與通報的重要性。",
+            outline: [
+                "強調導師守門人角色：孩子在校時間長，導師往往是早期發現家庭危機的第一道防線。",
+                "精準辨識多重警訊：脆弱家庭不等於經濟弱勢，須注意長期曠課、情緒驟變、經常疲憊、衣服不潔、無人接送等。",
+                "溫慢同理與信任建立：日常傾聽陪伴，不貼標籤，深入了解孩子隱憂。",
+                "行政後盾承諾與通報分工：發現問題不是導師個人責任，輔導室結合跨系統資源，提供行政諮詢與個案支持。"
+            ],
+            keywords: ["守門人辨識", "脆弱家庭關懷", "通報責任與機制", "社會安全網連結", "行政分擔負擔"],
+            tips: "輔導主任致詞核心：『卸除導師單打獨鬥的恐懼』。重申學校行政在社福資源、輔導諮商上的強大靠山作用。",
+            draft: `各位老師，大家午安！ 
+
+今天利用導師會報的時間，想和各位分享「脆弱家庭的辨識、關懷與通報」的重要 觀念。 孩子每天有將近三分之一的時間在學校，因此，導師往往是最早發現學生異常狀況 的人。近年來，我們所面對的學生問題愈來愈多元，除了經濟因素外，也可能因家 庭照顧功能不足、親職衝突、家庭暴力、藥酒癮、心理健康、重大變故或其他壓 力，影響孩子的生活與學習。因此，我們要理解，脆弱家庭並不等同於經濟弱勢， 而是家庭支持功能不足，導致孩子需要更多協助。 在辨識方面，請老師多留意學生是否出現長期缺曠課、情緒明顯改變、經常疲倦、 衣著不整、學習表現突然退步、經常無人接送，或經常透露家庭衝突等情形。當孩 子持續出現這些警訊時，都值得我們多一分關心、多一分了解。 在關懷方面，希望老師秉持尊重與同理的態度，不急著貼標籤或責備，而是透過日 常的陪伴與對話，建立信任關係。有時一句關心、一個傾聽，就可能成為孩子最重 要的支持力量。 如果老師發現學生疑似有家庭照顧困難或安全疑慮，也請不要單打獨鬥，更不要自 行判定或隱匿，請儘速與輔導室聯繫，必要時依規定進行社會安全網通報、兒少保 護通報或結合社政、衛政等相關資源，共同提供孩子及家庭適切的協助。 各位老師，我知道導師平日肩負教學、班級經營及親師溝通等多項工作，因此我要 特別向大家說明，**發現問題不是導師一個人的責任，陪伴孩子更不是導師一個人 的工作。**輔導室將持續提供個案討論、親師諮詢、心理輔導及跨單位資源連結， 與各位老師共同守護每一位孩子。 最後，想與大家共勉一句話： 「多一分觀察，就可能及早發現需求；多一分關懷，就可能改變孩子的人生。」 讓我們一起攜手合作，建構完善的校園支持網絡，讓每一位孩子都能在安全、溫暖 的環境中健康成長。謝謝大家！`
+        },
+        {
+            id: 17,
+            role: "輔導主任",
+            category: "宣導",
+            title: "您是輔導主任，學生於校園中使用髒話、不雅言詞及疑似言語霸凌情形日益嚴重，請於朝會中，向全體師生進行防制校園言語霸凌宣導。",
+            outline: [
+                "體驗式感受引導：以一盆水和捏皺紙張譬喻，說明說出口的髒話、惡意言語就如皺紙，永遠留有傷痕。",
+                "言語霸凌定義界定：不當玩笑、不雅綽號、惡意謾罵等持續性行為皆可能構成霸凌。",
+                "推廣溫暖校園文化：鼓勵學生實踐「口說好話、手做好事、心存好意」的三好運動。",
+                "建立三軌求助機制：被言語傷害時，A.當面制止；B.尋求同儕互助；C.立刻向導師或輔導室通報。"
+            ],
+            keywords: ["言語暴力防治", "三好校園", "語言傷害深遠", "勇敢發聲", "友善關懷文化"],
+            tips: "朝會宣導言語霸凌要直戳學生的日常。用鮮明比喻（如『揉皺的紙回不去』）能引導小學生產生深沉的共情，提升自律能力。",
+            draft: `全校各位親愛的小朋友、師長們，大家早安：
+
+主任今天想在朝會做一個非常神奇的小實驗。請大家看看主任手上這張純白平整的紙。如果今天主任把這張紙「捏成一團」、再用力地把它揉得皺皺的。（現場模擬動作）
+
+接著，我現在向它道歉說：「紙張對不起，我不是故意的，請你原諒我。」然後，我試著把它一張張撫平、展平成原來的樣子——小朋友，你們看，這張紙還能回到剛才那一張毫無傷痕、雪白光滑的模樣嗎？
+
+不能了。這就是「言語暴力」與「惡意髒話」留下來的終身傷痕。
+
+有時候我們以為只是「開玩笑、叫不雅的外號」，但對聽的人來說，每一次嘲笑都像是在他的心靈紙張上，用力地揉捏、刻下無法抹滅的皺摺。言語的霸凌是無聲的暴力，比實體的碰撞更讓人受傷。
+
+為了維護我們溫暖的校園環境，輔導室發起「口說好話、手做好事、心存好意」的三好運動。同時，如果你發現自己正在被不雅的言語傷害，請採取三步驟：第一，【勇敢溫和地制止他】、第二，【尋求身邊好朋友的陪伴】、第三，【立刻告訴導師或來到輔導室】。讓我們一起守護每一個同學雪白乾淨的心靈，謝謝大家。`
+        },
+        {
+            id: 18,
+            role: "輔導主任",
+            category: "宣導",
+            title: "您是輔導主任，請於教師晨會中，向全體教師宣導說明融合教育(普特融合)的概念與作爲。",
+            outline: [
+                "普特融合教育的核心理念：融合教育不是要把特生強塞進普班，而是提供無障礙教育環境，讓各異種子共學共生。",
+                "學校支持配套措施：提供特教助理員、專業IEP(個別化教育計畫)諮詢、巡迴輔導教師奧援。",
+                "普班導師與同儕機會：特教生是引領普通班孩子學習關懷、合作、珍惜差異的「生命教育活教材」。",
+                "行政後盾與減壓機制：輔導室扮演專業特教橋樑，協助親師溝通、適應調整，絕不讓普班老師獨自面對。"
+            ],
+            keywords: ["融合教育精神", "個別化支持計畫", "生命教育契機", "行政跨域協調", "差異化教學實踐"],
+            tips: "對老師宣導特教，一定要同理老師的備課和管教重擔。不要談太空泛的法規，多聚焦在行政可以提供什麼特教人力與諮詢，給予老師安全感。",
+            draft: `各位專業且溫暖的教師夥伴，大家早安：
+
+今天利用教師晨會，輔導室想向全體教師宣導說明本校積極推展的「融合教育」核心作法。
+
+融合教育並不是簡單地將有特殊學習需求的特教學生「塞」進普通班，而是本著「公平、接納與差異化教學」理念，在普通教育的情境中，透過資源班、專業巡迴教師以及巡迴特輔團隊的全面介入，為有差異的孩子打造零障礙的學習與環境防護網。
+
+輔導室非常同理普通班老師在班級經營、教學設計上面臨的多元壓力。因此，我們的行政配套非常具體：
+第一，【落實個別化教育計畫（IEP）】：特教組會協助老師召開跨專業評估會議，針對特生擬定適切的行為契約與評量標準。
+第二，【特教助理員優先派員】：我們積極向局端爭取助理員入班時數，協助班級日常管束。
+第三，【跨處室行政整合】：若特教學生有情緒失控、行為偏常，輔導室與學務處將即刻接管、啟動緊急處置，絕不讓普通班老師隻身硬撐。
+
+特教生不只是班級的負擔，更是全班孩子練習關懷、合作並珍惜天生差異的「生命教育活教材」。讓我們攜手並進，陪伴不同步伐的孩子，一齊平穩前行。謝謝大家。`
+        },
+        {
+            id: 19,
+            role: "輔導主任",
+            category: "宣導",
+            title: "您是輔導主任，請於兒童節慶祝大會上，向全校師生宣導「情緒覺察」的重要性，並教導學生一個簡單的情緒調節小技巧。",
+            outline: [
+                "兒童節溫馨獻禮：送給全校孩子一份帶得走的受用禮物——「情緒覺察能力」。",
+                "將情緒具象化（心靈天氣預報）：晴天（快樂）、雷雨天（悲傷）、火山（憤怒），說明情緒皆正常，無好壞之分。",
+                "當自己心靈小偵探：在發脾氣或衝動前，先行發現並自我對話。",
+                "現場實作口訣（555幸福呼吸法）：看（覺察心情） -> 吸（吸入勇氣） -> 吐（吐出壓力）。"
+            ],
+            keywords: ["情緒覺察能力", "心靈天氣預報", "555幸福呼吸法", "自我接納", "健康心理素養"],
+            tips: "這是一個極度感性且重在互動的宣導。語氣要像講故事般，帶領孩子現場練習深呼吸，實作性高，評審必給高分。",
+            draft: `各位校長、各位老師，還有最可愛、最活力充沛的小朋友們，大家兒童節快樂！
+
+看著台下大家滿滿的笑容，主任也覺得好開心、好幸福！在這麼棒的日子裡，除了慶祝活動和禮物之外，主任今天想送給全校小朋友一份非常特別、而且可以帶得走、受用一輩子的兒童節禮物，這份禮物叫做「情緒覺察的能力」。
+
+小朋友，你們知道什麼是「情緒」嗎？其實，我們的心裡就像有一座「天氣預報台」：
+當你兒童節抽到禮物、或是和好朋友一起玩時，心裡會放晴，這是「快樂」。
+當你努力準備了很久的表演，快要上台前，心裡會像有小鹿在亂撞，這是「緊張」。
+當別人不小心弄翻你的課本，或者被誤會時，心裡會像火山要爆發一樣，這是「生氣」。
+
+主任想先告訴大家一個小秘密：不論是晴天的快樂，還是雷雨天的傷心、火山爆發的生氣，這些情緒全都是最自然、最正常的。 沒有任何一種心情是「壞」的。但是，當我們心裡的天氣開始改變時，我們能不能在第一時間「發現」它呢？這就是「情緒覺察」。
+
+如果你能在火山爆發、忍不住想打人或罵人之前，先發現自己：「咦？我的拳頭握得緊緊的，肚子脹脹的，啊！我現在好像開始生氣了！」當我們先當自己的「心情小偵探」發現了自己的狀態，我們就不容易被情緒牽著走，也不會因為一時衝動而做出讓自己後悔的事。
+
+而我們發現自己快要生氣、快要控制不住或者非常緊張的時候，該怎麼辦呢？主任今天要把這份禮物的「神奇魔法」教給大家，這是一個非常簡單、在位置上就可以做的調節小技巧，叫做「555 幸福呼吸法」。
+
+現在，請全校的小朋友，跟著主任的口令，我們一起在現場練習一次這個魔法：
+
+🪄 「555 幸福呼吸法」三步驟：
+第一步：看（覺察心情） 先把眼睛輕輕閉上，花大約5秒鐘在心裡對自己說一句话：「我發現，我現在有點（生氣/緊張/難過）。」——這就是把外面的注意力，收回來看著自己的心。
+
+第二步：吸（吸入勇氣） 用你的小鼻子，深深地、慢慢地吸一口氣，心裡默數：1、2、3、4、5。想像你正在聞一朵全宇宙最香的花，讓肚子像氣球一樣慢慢大起來。
+
+第三步：吐（吐出壓力） 用你的小嘴巴，慢慢地、長長地把氣吐出來，心裡同樣默數：1、2、3、4、5。想像你要把生日蛋糕上的蠟燭吹熄，但是力道要很輕、很溫柔，把心裡的火山灰、黑雲全部吐出去。
+
+好，請大家張開眼睛。有沒有覺得心裡的天氣，好像稍微放晴、變平靜了一點點呢？
+
+以後不管是在教室裡和同學爭執快要吵架、考試前太緊張，還是遇到挫折想哭的時候，請記得主任今天教大家的魔法。先停一下，深呼吸，做自己心情的主人。
+
+最後，主任希望每位小朋友在我們這個溫暖的校園裡，不只學到豐富的知識，更能學會好好愛護自己的心。祝福大家都能成為健康、快樂、又懂得照顧自己情緒的超能小達人！
+
+再次祝全校小朋友，兒童節快樂！謝謝大家`
+        },
+        {
+            id: 20,
+            role: "教務主任",
+            category: "宣導",
+            title: "您是教務主任，請於教師晨會中，說明雙語政策相關推動規劃，並招募有志投入的教師，共同組成教學推動團隊。",
+            outline: [
+                "政策合理化破題：雙語並非英文科的孤軍奮戰，而是生活化英語與學科浸潤的結合。",
+                "降低教師抗拒與焦慮：教務處採取「逐步推行、資源同步、不強加負擔」策略，著重日常招呼與英語教室用語(Classroom English)。",
+                "專業支持與增能規劃：提供教案公版範例、共備社群發展、教材數位化，更有雙語專家入校諮詢協作。",
+                "招募熱血教學推動夥伴：邀請有志嘗試、有熱情跨域的同仁加入雙語領航小隊，學校將優先挹注研習、經費及減授課堂資源。"
+            ],
+            keywords: ["生活化雙語", "跨域浸潤學能", "行政減輕壓力", "共備社群領航", "雙語好幫手"],
+            tips: "教務主任要推動雙語，必須強調『非英語專長也能教雙語』的觀念，利用具體的『領航團隊資源優惠』來吸引自發性教師參加。",
+            draft: `各位專業且充滿熱忱的老師們，大家早安：
+
+今天利用教師晨會，教務處要向大家說明本校全新學年度「雙語教育推展藍圖」。
+
+聽到「雙語」這兩個字，請老師們先不要緊張、也不必感到焦慮！我們學校推動雙語的核心理念是：「生活化溝通與浸潤式學習」，絕不是要在音樂課或體育課上把所有的中文翻譯成英文，更不是要強迫大家像英文系教授一樣上課。我們倡導的是「在生活中使用，從打招呼、常用教室用語（Classroom English）做起。」
+
+為了降低同仁負擔，教務處規劃了最完善的後盾支持：
+第一，【提供現成公版雙語教案與教材】：老師們不需要通宵想翻譯，我們備妥了最常用領域的對照表。
+第二，【跨領域共同備課社群】：由英文科與學科老師共同協作、降低個別備課壓力。
+第三，【聘請專家手把手協同入校】：提供最客觀適性的諮詢輔導。
+
+新學年，我們正式成立「雙語領航種子團隊」，這是一個招募自願夥伴的熱血小隊。加入的夥伴，教務處將優先編列經費補助英文研習、優先配置雙語助理教師、並提供減授課堂或彈性課表的優惠資源。
+
+雙語是通往世界的一扇窗。期待有您一起加入，成為開啟這扇窗的關鍵領航員！謝謝大家。`
+        },
+        {
+            id: 21,
+            role: "教務主任",
+            category: "校務說明",
+            title: "您是教務主任，請於課發會會議時，向教師說明學校實施本土教育的相關內容。",
+            outline: [
+                "依法合規推章：遵循課綱精神與國家語言發展法，宣示『我們學校』保障本土語文權利。",
+                "動靜雙模輕量化實施：動態本土語日轉孩子生活展能，不寫額外教案；靜態校園走廊布置數位化(QR-Code語音)。",
+                "教育合夥人融入：呼籲家長合夥人在家多用母語交談，親師協力傳承根源。",
+                "行政減負Slogan：『行政減負，教師省心，本土教育，生生不息！』"
+            ],
+            keywords: ["浸潤式學習", "數位走廊導覽", "課發會審核", "文化自信", "教育合夥人"],
+            tips: "說明本土教育應聚焦於「行政如何減負老師負擔」。重申與家長合夥人的協力共生，展現智慧行政氣度。",
+            draft: `各位課發會的委員、老師夥伴們，大家好。
+
+教務處特別利用這個機會，向各位委員與教師代表，詳細說明我們學校在新學年度「本土教育」的實施內容，以及我們未來要攜手前進的方向。本校推動本土教育，一向嚴格遵循教育部「十二年國教課綱」以及「國家語言發展法」的規範，保障每位孩子的語言學習權，並扎根在地文化。
+
+教務處深知第一線老師平時的教學任務已經非常繁重，因此在「實施內容」的部分，我們的核心策略是：「善用既有資源，不額外增加老師的負擔」。我們主要從動態與靜態兩個面向來落實：
+
+第一、在動態層面，我們將「活化學校原有的本土語日」。老師們不需要另寫教案，新學期我們將本土語日轉化為孩子們的生活展能舞台。將舉辦「多語小小播音員」或「生活劇場」等活動，讓孩子們把課堂上的學習成果，自然地在本土語日中展現出來，達到教育部要求的浸潤式學習。
+
+第二、在靜態層面，我們將「數位轉型學校既有的本土語環境布置」。我們學校的走廊及樓梯，本來就具備非常豐富的本土語布置。教務處新學期會完成「QR-Code線上語音導覽」的布建。未來各學年老師不論是在進行社會科走讀、自然科觀察，還是彈性學習課程時，都可以直接善用這些現成的校園環境布置作為立體活教材，讓生活情境實質輔助教學。
+
+家長是我們教育的最佳合夥人，我們也已印發家長手冊，鼓勵家長合夥人在家多與孩子使用本土語。有了這層合夥關係的延展，本土教育才能真正深植孩子生活。
+
+讓我們用最優雅的腳步落實文化教育：
+「行政減輕負擔，教師教學省心，本土文化教育，我們生生不息！」
+謝謝大家！`
+        },
+        {
+            id: 22,
+            role: "教務主任",
+            category: "校務說明",
+            title: "您是教務主任，請於教師專業學習社群活動時，向教師說明學校校訂課程編擬應注意重點。",
+            outline: [
+                "校訂課程核心本質：實踐學校願景、展現特色、回應學生多元需求的重要平台。",
+                "編擬四大關鍵重點：一、緊密扣合願景（結合地方特色與生活情境）；二、落實素養導向設計（以終為始，著重解決實務問題）；三、加強縱向銜接與橫向跨域統整；四、建立滾動式評估修正機制。"
+            ],
+            keywords: ["校訂課程本質", "素養導向設計", "縱向銜接橫向統整", "滾動評鑑修正", "教師共備社群"],
+            tips: "說明校訂課程時應展現對『素養導向』的融會貫通。不要流於填報文書工作，而要聚焦在如何藉由課程讓孩子展現自發、互動、共好的生命力。",
+            draft: `各位老師，大家好！ 
+
+今天利用教師專業學習社群的時間，和大家分享本校校訂課程規劃與編擬時應注意的重點，也期待透過大家的專業對話，共同發展具有學校特色的課程。 
+
+108課綱強調「自發、互動、共好」及素養導向學習，而校訂課程正是學校展現特色、回應學生需求的重要平台。因此，我們在設計校訂課程時，不能只是安排活動，而是要思考：學生學到什麼？能力如何培養？素養如何展現？
+
+我想提醒大家幾個重點：
+
+第一、 課程要扣合學校願景與學生需求。 
+校訂課程應結合學校的辦學理念、社區特色及學生生活經驗，例如在地文化、環境教育、科技教育、閱讀教育、雙語教育等，發展具有本校特色的課程，而不是各年級各自發展、缺乏整體規劃。
+
+第二、以素養導向設計課程。 
+除了知識學習，更要重視學生能否運用所學解決問題。因此，課程設計宜從學習目標出發，規劃真實情境、探究活動及多元評量，引導學生思考、合作與實作。
+
+第三、重視課程的縱向銜接與橫向統整。 
+各年級課程要有循序漸進的安排，不重複、不斷裂；不同領域也可透過跨域合作，讓學生獲得完整且有系統的學習經驗。
+
+第四、建立課程滾動修正機制。 
+課程不是寫完就結束，而是透過公開授課、共同備課、觀課議課及學生學習成果，不斷檢視與修正，讓課程品質持續提升。
+
+各位老師，校訂課程最大的價值，不在於寫出一本漂亮的課程計畫，而是在於真正落實到教學現場，讓孩子願意學、學得會、帶得走。 
+
+Therefore，教務處將持續支持各位老師，透過教師專業學習社群、共同備課、公開授課及課程成果分享，提供行政協助與資源整合，讓課程發展不只是少數人的工作，而是全校共同努力的成果。
+
+最後，教育的改變來自課程，課程的改變來自教師。期待我們一起發展兼具學校特色與教育品質的校訂課程，讓每一位孩子都能透過課程探索自我、認識家鄉、連結世界，培養帶得走的核心素養。謝謝大家！`
+        },
+        {
+            id: 23,
+            role: "教務主任",
+            category: "校務說明",
+            title: "您是教務主任，請於課發會會議時，向教師說明新學年度學校課程評鑑的實施規劃。",
+            outline: [
+                "釐清評鑑真正目的：課程評鑑不是行政審查考核，而是引導團隊進行教學自省、讓好課程永續、不足課程優化的「體檢診斷」。",
+                "評鑑工具與機制多元化：結合多元面向（學生回饋、教師觀議課省思、家長滿意度、作品成果），並大幅精簡表件指標。",
+                "滾動優化流程：分為前導檢視、中期修正與後續課發會回饋。評鑑結果直接作為下一學期彈性課程修正的實證依據。",
+                "行政保障減壓承諾：教務處承辦文書行政負擔，評鑑格式雲端化、數位化，拒絕多餘紙本折磨。"
+            ],
+            keywords: ["課程自我診斷", "行政減負雲端化", "多元評鑑回饋", "實證導向課程", "共識與滾動修正"],
+            tips: "說明課程評鑑，最怕引起第一線教師的防衛心理。要全力傳達『以診斷代替審查、以數位簡化表單』的精進誠意。",
+            draft: `各位課發會委員、老師夥伴，大家午安：
+
+今天代表教務處，向各位說明新學年度本校「課程評鑑」的全新規劃。
+
+教務處在這裡要首先確立一個共識：課程評鑑絕對不是要來審查、挑剔或考核各位老師的。它是我們好課程的「健檢報告」。其核心目標，是為了解我們的設計是否能讓孩子學有所得，藉以找出亮點、修補缺失。
+
+為了徹底為各位老師減輕負擔，新年度的評鑑作法有以下三項革新：
+第一，【指標與表單徹底精簡】：我們將舊有十幾頁的文字評語簡化為線上勾選表，並推動「評鑑雲端化、無紙化」，免除老師列印成冊的痛苦。
+第二，【結合多元實證指標】：評鑑不再只看老師手寫的心得，而是看「學生的實作成果展」、「家長的滿意反饋」以及老師在專業社群共備中的微型省思。
+第三，【實質滾動修正機制】：評鑑報告產出後，將直接送回課發會討論，做為次年調整校訂課程與彈性學習節數的實證決策依據。
+
+讓我們共同用最輕盈的步伐，落實最具教育品質的自我體檢，謝謝各位。`
+        },
+        {
+            id: 24,
+            role: "教務主任",
+            category: "校務說明",
+            title: "您是教務主任，學校近期導入 AI 輔助教學工具，請於教師晨會中，說服教師嘗試運用新工具來優化備課效率。",
+            outline: [
+                "擁抱變革與同理心破題：坦言AI時代來臨，但「AI不會取代老師，但會取代不會使用AI的老師」。",
+                "具體降焦慮（簡化備課）：AI能在10秒內生成多組教案架構、差異化學習單雛形、雙語翻譯，是終極備課大祕書。",
+                "示範與支持配套方案：教務處已規劃工作坊，並準備好現成的 AI 常用口訣(Prompt)範本，隨拿隨用，讓不擅科技的老師也能速成。",
+                "激勵性共勉：讓我們利用 AI 處理低價值的行政瑣事，把寶貴的時間還給與學生的「高感性、高溫度」互動。"
+            ],
+            keywords: ["AI助教", "Prompt咒語範本", "備課大祕書", "高感性教學時間", "數位轉型"],
+            tips: "教務主任不能強迫用AI，而是要用『省下大把備課時間、早早下班』這點直擊痛點。提供保證：『不會沒關係，行政手手把手帶您』。",
+            draft: `各位辛苦工作的老師夥伴，大家早安：
+
+不知道老師們有沒有發現，平時除了批改作業，我們大部分的備課、出學習單和撰寫教案時間，常常把我們的精力和下班時間消耗殆盡？
+
+教務處最近正式導入了一款「AI 輔助備課與教學工具」，這絕對是老師們夢寐以求的「終極備課特助」。請不要擔心科技門檻，AI 的功用不是要代替老師在台上的教學，它是幫我們打雜的。例如：它可以在 10 秒鐘內，根據您的需求，生成一套完整的三年級分數教學差異化學習單雛形、甚至是英文教室對話指引。
+
+教務處已經為不擅長科技操作的老師做好了完全的配套：
+第一，【教務處 Prompt 咒語百寶箱】：我們將常用的口令寫成小卡片、範本，您直接複製貼上就能使用。
+第二，【手把手教學工作坊】：下週三，我們會安排實作研習，由資訊組組長手把手帶領大家產出第一個 AI 學習單。
+
+老師們，科技雖然冷冰冰，但我們用科技省下大把時間，就能夠早早下班陪伴家人；在學校，更能把省下的心力，投入到與學生「高感性、高溫度、高關懷」的面對面互動。這才是教育最無可取代的靈魂！謝謝大家。`
+        },
+        {
+            id: 25,
+            role: "教務主任",
+            category: "校務說明",
+            title: "您是教務主任，請於寒暑假教師備課日，向教師說明學校跨領域統整課程共同備課之方式。",
+            outline: [
+                "卸除共備心理負擔：跨領域共備不是加重功課，而是把原本零散的學科做有機整合，協同分擔，提高效能。",
+                "三階段實施策略：一、共同確立年度議題主軸；二、依循「五部曲」流程展開實質共備；三、落實成效檢視與作品成果展能。",
+                "行政支持與角色定位：由領域召集人帶領、各專長教師主掌，教務處支援課表調配、表件套印及資源尋覓。"
+            ],
+            keywords: ["跨領域統整", "共備流程五部曲", "主題教學模組", "行政主動減負", "教師學習共同體"],
+            tips: "教務處要充分展示出『體貼第一線』，說明跨領域是能幫老師精簡教學資源，而不是做表面功夫，實作流程必須明確簡單。五部曲包括：主題設定、能力對應、課程設計、評量規劃、資源整合。" ,
+            draft: `各位老師 好，
+    感謝大家一同參與學校備課會議，期望同仁能理解，跨領域統整課程不只是為了配合評鑑或寫好看的計畫書，而是透過有機整合，讓學生的學習能夠融會貫通，並且由我們跨學科老師共同分擔備課與出題任務，達到行政實質減負。
+
+教務處規劃了以下的三階段共同備課模式：
+
+第一，【以學校校訂課程為主軸】：共同確認每學期的跨領域大主題。例如三年級的『社區尋寶記』，可有機結合社會科的社區走讀、語文科的作文寫作，以及藝術領域的地圖繪製。
+
+第二，【依循「共備五部曲」標準作業】：老師們將在社群會議中進行：1. 主題設定、2. 學習重點能力對應、3. 任務型課程設計、4. 多元評量指標規劃、5. 軟硬體教學資源整合。有了這套五部曲，大家備課將有章可循、不再手忙腳亂。
+
+第三，【教務處全權提供行政與課務支持】：各領域老師只需負責產出教學精華，所有繁瑣的表格套印、排課調課、或是需要專家外審的流程，教務處會安排專人協助搞定。
+
+讓我們凝聚共識、協同分擔。這不只是為了孩子，更是我們專業進步與減壓的最棒道路！謝謝老師。`
+        },
+        {
+            id: 26,
+            role: "總務主任",
+            category: "校務說明",
+            title: "您是總務主任，學校正在規劃通學步道改善工程，請於教師晨會時，以交通安全教育的角度，向全體教師說明通學步道的設計理念。",
+            outline: [
+                "人本交通理念宣誓：本校以「生命至上、人車分流、無障礙通行」為通學步道改善的核心靈魂。",
+                "安全設計硬體改造細節：打通原本人車交織死角、架設安全實體分隔欄、地坪止滑與夜間照明、增置接送臨停避車彎。",
+                "軟體交通安全教育融入：通學步道不只是工程，而是天然的「交通安全情境教育基地」，可融入綜合或生活課走讀。",
+                "工程期間親師協力：希望老師透過聯絡簿宣導家長家長臨停區新規，共同守護校園周圍安全環境。"
+            ],
+            keywords: ["人本交通", "人車分流工程", "情境式交通教育", "無障礙通學步道", "家長友善接送區"],
+            tips: "總務主任談工程，千萬不能只談水泥跟鋼筋，必須拉高至『交通安全生命教育』的層級。強調硬體完工後如何輔助教師進行現場情境教學。",
+            draft: `各位教師同仁，大家早安：
+
+今天總務處非常榮幸在晨會中，向全體同仁說明學校即將啟動的「綠色人本通學步道改善工程」設計理念。
+
+作為總務主任，我一直深信「校園裡的任何一項工程，都必須是生命教育的延伸。」本次通學步道的改建，正是人本交通理念在校園紮根的具體實踐。我們的設計核心靈魂是：【生命安全優先、人車實體分流、全面無障礙通行】。
+
+主要的硬體升級細節包括：
+第一，【拓寬並實體化通學步道】：將路口交界處的人行道退縮、架設安全防撞實體護欄，隔絕車流。
+第二，【家長臨停接送避車彎】：我們向市府爭取打通圍牆一角，增設全天候感應式防滑坡道與避車港灣，人車各行其道，免除並排危機。
+第三，【夜間多角度補光系統】：全面鋪設LED高反光地磚，改善死角盲區。
+
+最關鍵的是，這條步道改善完工後，將不只是一項硬體工程，更是我們交通安全教育的「大自然實境教室」。總務處已為各學年編列了「交通安全教學大圖面」，老師們可以將這條步道有機融入生活、社會或綜合活動等彈性學習課程中，帶孩子親自走讀死角、內輪差與視覺盲區。
+
+施工期間，懇請老師們在聯絡簿及群組中，多向家長宣導全新接送動線，親師生協力，共創校園通學金安保障！謝謝大家。`
+        },
+        {
+            id: 27,
+            role: "總務主任",
+            category: "校務說明",
+            title: "您是總務主任，操場鋪面受損，因應改善工程，必須暫停所有操場活動課程，請於朝會向全體師生說明暫停使用相關規定及工地安全措施。",
+            outline: [
+                "操場修繕的願景期待：操場舊鋪面破損容易絆倒受傷，修繕是為了給大家更安全頂級的運動場。",
+                "安全紅線不妥協：即日起操場全面封閉，拉起高規防護網與圍籬，嚴格禁止學生進入施工危險區。",
+                "體育課與下課活動替代方案：體育活動分流至活動中心、羽球館及各年級中庭，讓動態活動不停擺。",
+                "落實校園安全聯防守則：若發現同學頑皮攀爬圍籬，互相提醒制止，人人都是安全守門員。"
+            ],
+            keywords: ["生命安全高於一切", "高規防護圍籬", "活動場地調配分流", "工地管制紀律", "互相提醒守門人"],
+            tips: "總務主任在此宣導，應把握『安全不退讓』的立場。除嚴肅要求工地界線外，也要體貼提出『替代活動場所規劃』，避免師生無處可動。",
+            draft: `各位師長、全校最親愛的小朋友，大家早！
+
+大家有沒有發現，操場最近被藍色的高高圍籬圍起來了？因為操場要進行修繕工程，即日起全面暫停使用。暫時的不便，是為了迎來更棒的運動場。在這裡，主任要強調學校堅持「生命第一」，安全絕不妥協！
+
+工程期間，請大家務必配合三件事：
+
+第一，工地管制： 現場已架設圍籬，請大家絕對不要靠近或在周邊嬉戲。
+
+第二，體育課地點變動：體育課將彈性調配到活動中心、體育館，確保大家運動不停歇。
+
+第三，風險安全教育：請同學配合主任宣導，下課時更要互相提醒、注意安全。
+
+校園安全是不能妥協的紅線。請大家互相關心，請不要於上下課期間進入圍籬及施工區域，讓我們共同期待新操場的誕生。謝謝大家！`
+        },
+        {
+            id: 28,
+            role: "總務主任",
+            category: "校務說明",
+            title: "您是總務主任，請於新生家長座談會時，向家長說明校園安全防護機制的具體作法。",
+            outline: [
+                "預防重於一切的校安承諾：歡迎家長信任本校，總務處是學校安全的隱形鐵衛。",
+                "三大具體防護手段：A. 門禁管制（換證、保全巡檢、高畫質電眼）；B. 硬體定期體檢（每日遊樂設施、用電消防檢修、死角補光）；C. 防災危機演練常態化。",
+                "親師生共同守護：家長提供暢通聯繫、接送合作。結合志工巡防，建構綿密防護網。"
+            ],
+            keywords: ["隱形鐵衛安全防護", "門禁管制作為", "設備定期體檢", "親師協同防守", "安全預防重於治療"],
+            tips: "新生家長最關心『孩子會不會在死角被外人傷害』，總務主任致詞要清晰列出數位監控、高規保全、主動修報三大數據，給予家長極致的安全感。",
+            draft: `各位家長、校長、各位老師，大家好！ 
+
+首先，歡迎各位家長加入本校這個大家庭，也感謝大家將最珍貴的孩子交給我 們。相信每位家長最關心的，就是孩子在學校是否安全、是否能安心學習。身為 總務主任，我想向各位說明本校校園安全防護的具體作法，也希望讓大家更加放 心。 本校航行於教育的浪潮中，始終秉持「預防重於處理、安全重於一切」的理念，從校園環境、設備管理及危機應變三個面向，建構完善的校園安全防護機制。 
+
+首先，在校園出入管理方面，我們落實校門管制，訪客入校需依規定辦理登記與換證，校外人士不得任意進入校園；上下學期間，也安排導護老師、志工及保全共同維護校門秩序，協助學生安全進出校園。 
+
+第二，在校園環境與設施設備方面，總務處定期巡檢教室、樓梯、遊戲設施、運動器材、消防設備及校園建築，發現異常立即修繕，降低校園意外發生的風險。同時，校園重要區域設有監視設備與照明設施，提升整體安全防護。 
+
+第三，在校園危機應變方面，學校定期辦理防震、防火、防災及校園安全演練，建立緊急通報與應變機制。當發生突發事件時，各處室將依標準作業程序迅速處理，並即時通知家長，確保學生安全。 
+
+除了學校的努力，我們也非常重視親師合作。懇請家長協助提醒孩子遵守交通規則，不攜帶危險物品到校，並留意孩子的身心狀況。如家庭聯絡電話、接送方式或緊急聯絡人有變更，也請即時通知學校，讓我們能在第一時間與家長取得聯繫。 
+
+各位家長，孩子的安全不是哪一個處室的責任，而是學校與家庭共同的責任。我們會持續精進校園安全管理，也期待與各位建立良好的合作夥伴關係，共同守護孩子健康、安全地成長。 
+
+最後，感謝各位家長的信任，也歡迎大家隨時提供建議，讓我們一起打造一個安全、友善、安心的學習環境。謝謝大家！`
+        },
+        {
+            id: 29,
+            role: "總務主任",
+            category: "校務說明",
+            title: "您是總務主任，請於朝會時，向全校師生宣導節能減碳、減塑愛地球的觀念及學校的具體措施。",
+            outline: [
+                "氣候變遷與環境危機破題：說明全球暖化、北極熊無家可歸、塑料微粒進入體內等生存危機。",
+                "節能減塑三大校園好習慣：A. 隨手關燈、冷氣控溫在26-28度；B. 自帶水壺環保餐具，徹底落實一日一減塑；C. 做好垃圾精細分類與資源回收。",
+                "學校硬體環保優化計畫：本校已在規劃屋頂太陽能光電板設置、雨水回收澆灌系統、LED節能照明更換。",
+                "環保大使自許：呼籲每個孩子從自身做起，共同呵護我們的綠色校園、美好家園。"
+            ],
+            keywords: ["節能減塑綠校園", "隨手關燈減排", "垃圾分類細緻化", "智慧用電管理", "綠色公民責任"],
+            tips: "總務主任應結合『行政節能管護』與『學生生活教育』。把節約能源轉化為學生舉手之勞的責任感，並報告學校在光電、綠能上的領先作為。",
+            draft: `親愛的全校小朋友、各位同學，大家早安：
+
+今天，總務處要跟大家分享一位無家可歸的北極熊家庭與海龜先生的故事。因為全球暖化跟到處都是的塑膠垃圾，海龜常誤把塑膠袋當成水母吞下去、北極熊也找不到浮冰休息。這些故事，其實就跟我們每天的生活習慣息息相關。
+
+保護地球，我們在校園內可以立即落實三個「綠色環保超能力」：
+第一，【冷氣適溫、隨手關燈】：下課時，請班級的環保小尖兵協助「隨手關燈、關冷氣」；教室冷氣請固定設定在26-28度。
+第二，【一日一減塑，自備水杯餐具】：我們拒絕使用一次性塑膠袋、吸管，多用學校新裝設的各樓層智慧型冷熱直飲機。
+第三，【細緻化垃圾分類】：喝完紙箱牛奶後，要把吸管、塑膠套拆開、洗淨壓扁後再送回收，不要讓垃圾掩埋場爆滿。
+
+總務處也在硬體上默默支持綠色校園工程：我們已完成全校教室LED節能照明汰換，並在屋頂建置「屋頂雨水回收澆灌系統」，用來灌溉美麗的植物。
+
+讓我們每個人都成為校園的環保大使，從小小的舉手之勞，共同擦亮我們的綠色地球，謝謝大家。`
+        },
+        {
+            id: 30,
+            role: "學務主任",
+            category: "校務說明",
+            title: "您是學務主任，請於教師晨會中，向教師說明新學年度導師聘任方式及學校對導師班級經營的相關原則與配合事項。",
+            outline: [
+                "說明導師聘任辦法的公正、公開：依據校內校務會議通過之導師聘任辦法（考量年資、志願、專長平衡），公平辦理、兼顧人情與法理原則。",
+                "班級經營四大黃金準則：A.正向輔導管教優先（建立良好親師生互動）；B.建立民主化班級常規；C. 重視班級安全巡檢（杜絕霸凌死角）；D.親師溝通主動透明。",
+                "行政是導師最強大的依靠：學務處與輔導室將作為最堅實防盾。提供班級活動補助經費、遭遇難纏投訴行政全程陪同協同對外處理。",
+                "致敬導師辛勞：導師是班級的靈魂，深深感謝老師為孩子的點滴付出。"
+            ],
+            keywords: ["公平導師聘任", "民主班級常規", "行政鐵衛依靠", "親師信任共構", "溫暖關懷陪伴"],
+            tips: "導師聘任常是校內高敏感焦點。學務主任發言時，必須字字站穩『公平公開依法』，並極力包裝『行政會無條件做導師靠山，不讓導師孤軍奮戰』。",
+            draft: `各位親愛的老師，大家早安：
+
+新學年將至，學務處今天利用晨會，向各位說明新年度「導師聘任及班級經營指引」的核心原則。
+
+首先，在導師聘任方面，學校一向恪守「公平、客觀與制度保障」原則，依循校務會議通過之聘任要點辦理。我們充分兼顧同仁的特殊生理狀況、年資、個人志願與學級段的專長匹配。所有的積分審查、職缺核配都公開透明，如有特殊需求可隨時提出，我們在法理之外，必定兼顧最大的人文關懷。
+
+在班級經營上，學務處期待與導師共同實踐四個原則：
+第一，【以正向管教為綱領】：建立溫暖民主的班級常規。
+第二，【不留安全死角】：下課時請多留意教室與走廊活動、隨手關好用電。
+第三，【親師信任共構】：有突發爭執，請在24小時內主動透明地告知家長，避免猜忌。
+第四，【建構友善的互信體系】。
+
+最關鍵的是，學務處與輔導室隨時是所有導師最強大的依靠！如果您遇到班級經營棘手個案、或親師溝通面臨高度爭議，行政會全程陪同老師出席說明會，絕不讓老師單打獨鬥、承受委屈。感謝導師們為班級燃燒心血，有你們，才有安心和諧的校園！謝謝大家。`
+        },
+        {
+            id: 31,
+            role: "新聞發言人",
+            category: "危機發言",
+            title: "您是新聞發言人，某日學生使用自立午餐過後，接連有四、五十位學生出現腹瀉、嘔吐等現象，已送往多所醫院急診室，請向媒體說明學校的處理方式。",
+            outline: [
+                "新聞稿宣告：代表校方發表正式聲明，明確定義『集體疑似食物中毒』問題與細節。",
+                "先處理危機、不先究責：優先報告送醫、洗胃、派員常駐探視、全面停止供膳與封存檢體，究責依法後續執行。",
+                "合夥人防線與信任重構：重申『家長是我們最珍貴的教育合夥人』，承諾提供完全透明的檢驗進度。",
+                "危機Slogan：『面對危機，我們誠實擔當；守護孩子，我們寸步不讓！』"
+            ],
+            keywords: ["食安新聞稿", "問題定義與細節", "處理重於究責", "教育合夥人", "透明擔當"],
+            tips: "新聞發言人發言時絕不推諉，必須使用『我們』。第一時間不探討廚工或廠商責任，而是全力報告『我們當下救治與防護流程』。",
+            draft: `【XX國小集體疑似食物中毒事件 緊急聲明新聞稿】
+各位媒體朋友大家好，我們是XX國小行政團隊。
+
+首先，我們針對今日中午部分學生於食用自立午餐後，出現集體腹瀉、嘔吐的中毒症狀，代表學校致上最深切的歉意。我們深知孩子的健康高於一切，此一意外我們責無旁貸。
+
+在這裡，我們向大家清楚定義問題與目前的處理細節：
+今日中午十二點四十分起，本校六年級三班陸續有42名學生反映肚子痛、嘔吐。健康中心校護在第一時間接手評估、實施初步催吐與監控，並於十三點整由我們行政團隊協助叫救護車，將學生分送三所地方大醫院進行洗胃與觀察。目前所有送醫孩子的意識都非常清醒、生命跡象完全穩定，我們已派出主任常駐各醫院，全力安撫家長、給予最高支持。
+
+我們秉持「先處理危機、不先究責」原則，目前已採取以下三項緊急防堵措施：
+第一、全面封存今日午餐餘裕食材與檢體，移交衛生局食安科進行徹查檢驗。
+第二、即刻停止自立午餐廚房之供膳運作，未來兩週全面改採合格外部膳食，阻斷一切風險。
+第三、對全校餐飲與水源管線進行高規消毒。
+
+家長是我們學校最信賴的【教育合夥人】。我們向各位合夥人承諾，我們絕不隱瞞進度，所有的化驗結果都會在第一時間公開、透明。
+
+「面對危機，我們誠實擔當；守護孩子，我們寸步不讓！」
+謝謝大家，我們會持續在官網更新進度。`
+        },
+        {
+            id: 32,
+            role: "新聞發言人",
+            category: "危機發言",
+            title: "您是新聞發言人，某班2位學生，於掃地時間把玩竹掃把，進而互相揮擊，致使其中1位眼睛受傷，視力嚴重受損。受傷學生家長憤怒之下，投書媒體控訴學校處理不當，肇事學生家長不聞不問，請向媒體說明學校的處理方式。",
+            outline: [
+                "新聞稿宣告：發表官方新聞稿，誠實定義『勞動教育中不當把玩工具意外傷害』細節。",
+                "先處理危機、不先究責：詳實說明事發8分鐘內送醫的事實、當下醫療與保險理賠，並澄清處理不當。後續咎責交由律師介入，學校先搭建親師和解橋梁。",
+                "合夥人防線與心理輔導：重申家長是合夥人，邀請受害者家長共同商議課業與心理重建，全力保護隱私。",
+                "有力 Slogan 宣誓：『親師手拉手，關懷不放手；守護受傷孩子，我們承擔到底！』"
+            ],
+            keywords: ["勞安新聞稿", "先處置不先咎責", "和解對話橋梁", "合夥人重構", "工具安全升級"],
+            tips: "親師衝突題，切忌與家長對槓。發言人代表學校「我們」，承諾負責與搭建溝通平台，同時說明校方在危機降溫後的實質作為。",
+            draft: `【XX國小掃地時間學生意外受傷事件 說明新聞稿】
+各位媒體朋友、關心本案的社會大眾，大家好。我們是XX國小。
+
+針對本校五年級學生於清掃時間因嬉鬧、不幸導致眼部嚴重受傷之憾事，我們全體行政與教師團隊深感無比痛心與自責。
+
+在此，我們首先向受傷孩子的家長合夥人致上最誠摯的道歉，並向大家清楚定義事件問題與事實細節：
+事發當日十四點零五分，該班兩名同學在操場清掃時把玩竹掃把、互相揮擊。班級導師在事發第一時間即制止並送至健康中心，校護當下評估嚴重性、於十四點十三分（八分鐘內）撥打119、指派主任全程隨同救護車送醫搶救。學校在急救處理程序上完全符合安全指標，但對於未防範此類活動意外，我們深感愧疚、絕不推諉。
+
+目前，我們秉持「先全力處理危機與關懷、不先究責」原則，已著手進行以下方案：
+第一、【啟動醫療與學習重建小組】：指派專責輔導主任入戶關懷，全力協助爭取公共意外險與學生平安保險之最高理賠，並為孩子備妥「線上學習彈性方案」與床邊心輔重塑。
+第二、【搭建親師深度對話平台】：我們理解受傷家長的焦慮與憤怒。我們已邀請雙方家長、社會公正律師，於明日在校內召開協商共識會，由校長親自主持，搭起和解與合法的權益保障橋梁。
+第三、【全面汰換尖銳掃具】：今早我們已回收全校竹掃具，改採安全、軟質清掃工具。
+
+家長是我們教育的尊榮合夥人。我們會用最誠實、最負責的行動，陪伴受傷的孩子與家庭走過這段艱難路程。
+
+「親師手拉手，關懷不放手；守護受傷孩子，我們承擔到底！」
+謝謝大家。`
+        },
+        {
+            id: 33,
+            role: "新聞發言人",
+            category: "危機發言",
+            title: "您是新聞發言人，某生在午休時，遭2名同班男同學強押到廁所脫褲子摸下體，回家後多日做惡夢，並因畏懼不敢上學，請向媒體說明學校的處理方式。",
+            outline: [
+                "啟動緊急小組與性平程序：本校獲報即成立緊急小組，依法召開性平會議、全面啟動客觀事實調查。",
+                "以保護被害學生為最優先：進行創傷症候群諮商心理關懷、提供彈性安心上學機制、嚴密保護未成年當事人隱私。",
+                "不推諉責任承諾：釐清事實真相，若校方有管理缺失絕不寬貸，定會依法處置、落實性平尊嚴防護網。"
+            ],
+            keywords: ["依法性平調查", "未成年學生隱私保護", "心理創傷輔導", "行政不推諉承諾", "兩性平等教育深化"],
+            tips: "性平危機切忌談及任何個資細節。應嚴肅聲明『法規處理機制』、強調『對被害人無微不至的課業與心理輔導支持』，並保證校方公正無私處理。",
+            draft: `各位媒體朋友好，我是本校的新聞發言人，關於這次的事件，目前本校已經成立緊急處理小組，著手調查案件的發生經過。在事情調查清楚之前，所有外界的紛說，都不一定是事件的真實狀況。學校基於保護當事人的立場，針對案情不宜多做說明。學校一定會依照相關法規，確保學生的權益。並且加強相關宣導，對當事人加強關懷輔導。請各位媒體及社會大眾放心，學校若有相關的疏失，也一定不會推委，學校一定會負起責任，做最妥善的處理，謝謝。`
+        },
+        {
+            id: 34,
+            role: "新聞發言人",
+            category: "危機發言",
+            title: "您是新聞發言人，5年級某班導師為初任教師，教學成效不彰，師生衝突不斷，家長連署要求立即更換老師，請向媒體說明學校的處理方式。",
+            outline: [
+                "新聞稿發表：定義初任教師專業調適與親師衝突問題，不迴避教學效能不彰事實。",
+                "先處理危機，不先究責：不先懲處或指責初任教師。優先成立『專家教學輔導小組』協同入班，指派資深主任薪傳培力，重組課堂秩序與安全感。",
+                "合夥人共同商議：召開親師懇談會，邀請家長合夥人共同訂定為期一個月的指標，滾動檢視。",
+                "有力 Slogan 與立場：『不放棄任何一位老師，更不犧牲任何一個孩子的受受教權！』"
+            ],
+            keywords: ["初任教師薪傳", "教學輔導入班", "親師懇談大會", "教育合夥人", "學生受教權"],
+            tips: "初任教師專業失調，若直接撤換會引發勞資爭議，不換又引爆家長反彈。發言人應以『我們』展現行政輔導與薪傳機制。",
+            draft: `【XX國小初任教師輔導與親師溝通 說明新聞稿】
+各位關心本案的媒體朋友、家長合夥人們，大家好。我們是XX國小行政團隊。
+
+關於本校五年級家長發起連署、要求撤換新任導師的訴求，我們高度重視，並對家長面臨高年級學習成效失調、親師對立的焦慮，深表同理與歉意。
+
+在此，我們明確定義問題與處理細節：
+該班導師為本校初任教師，在課室掌控與親師生對話技巧上面臨瓶頸，因而產生課堂對立。為了維護學生受教權、並本著扶持新人的熱誠，我們秉持「先處理課室危機與秩序、不先指責或處分」的行政原則，立即啟動以下方案：
+
+第一、【跨領域專家輔導小組實質入班】：
+教務處與輔導室今早已指派兩位優秀資深的「薪傳主任、特優教師」共同入班，進行協同教學。教務處也全權協助重新設計學習單與多元評量，在兩週內重建課堂安定感與自律常規。
+
+第二、【召開家長合夥人對話與共同約定會議】：
+我們定於明日召開親師深度懇談會，帶領該導師出席，將家長視為最尊貴的【教育合夥人】。我們將共同訂定為期一個月的教學品質承諾指標，以週為單位進行滾動式檢視。
+
+第三、【保留合法的職務彈性微調】：
+教學專業成長需要歷程。若在我們傾全力輔導、協助一個月後，教學品質依然無改善，我們定會將學生的學習權益放在第一位，依法召開教評會，進行合理的職務安置。
+
+「我們絕不放棄任何一位初任教師，但更絕對不犧牲任何一個孩子的受教權！」
+這就是我們行政與家長合夥人共同的底線。謝謝大家。`
+        },
+        {
+            id: 35,
+            role: "新聞發言人",
+            category: "危機發言",
+            title: "您是新聞發言人，某日放學時，正在路口執勤的志工與過馬路的學生遭受闖紅燈的駕駛撞傷，其中有1名學生不幸過世，志工及多名學生傷重送往醫院。請向媒體說明學校的處理方式。",
+            outline: [
+                "悲痛遺憾與最強烈譴責：向罹難學生家屬致上最深切哀悼與誠摯歉意，全力譴責闖紅燈行動之不法駕駛。校方一定會全力配合司法檢警追究到底。",
+                "醫院專責陪伴與撫卹：指派主任專責常駐多所醫院，協調最頂級醫療資源全力救治傷重志工與學童，學校全額預支醫療與喪葬等一切保障性保險與急難金。",
+                "全校悲傷輔導（生命關懷輔導）：輔導室立即啟動悲傷輔導計畫，對不幸過世學童所在班級、目睹意外之學生提供創傷支持，全力陪伴親師生度過最艱難時刻。",
+                "道路安全防守再升級：協調警方加設科技執法、增派見警率、校門外交通標線重繪、爭取全天候行人專用時相。"
+            ],
+            keywords: ["強烈譴責闖紅燈", "悲傷撫慰輔導", "專人專責住院陪伴", "爭取行人專用時相", "保險急難全額支持"],
+            tips: "這是校園最痛心的特大災難。發言人一定要站在『最同理、最悲憫、最堅決守護受害者』的立場。少說官話，著重在『全力醫治、悲傷心理重建、以及強烈配合檢警嚴懲肇事者』的具體行動。",
+            draft: `各位媒體朋友，大家早安。
+
+今天我懷著無比沈痛、無比悲傷的心情，站在這裡代表學校向大家說明昨天放學路段發生的重大悲劇。
+
+對於闖紅燈、蓄意危害人身安全、造成一死多傷的惡性駕駛行為，本校全體師生、家長會致以最嚴厲、最強烈的譴責！校方已經委請校內法律顧問，全面配合檢警偵辦，一定會為我們逝去的學童、傷重在院的志工與孩子討回公道、追究到底！
+
+在這個最艱難的時刻，學校全力採取以下行動：
+第一，【醫療救治與專責陪伴】：
+校長已指派總務主任、輔導主任各別常駐三家收治醫院，協調最頂尖的醫療資源全力救治傷重的老志工和我們的孩子。對於不幸往生孩子的家屬，校長與學務主任昨夜全程陪伴、給予慰問，學校已全額預支慰問保險金、一切醫療與後續費用由學校公共責任險和行政急難金全額承擔。
+
+第二，【啟動全校大規模「悲傷與心理創傷復原輔導」】：
+輔導室昨晚已連夜手繪悲傷輔導指引。今早第一節課，我們派專責諮商心理師、社工師，進入往生學童的班級進行「悲傷減壓團體諮商」；對於當場目睹車禍慘劇的孩子和導師，全面實施一對一心靈創傷復原，嚴格杜絕二度心理傷害。
+
+第三，【跨單位交通防線大升級】：
+我們已建請警察局在校門外即刻架設「科技執法設備」、派員警在放學高峰期加派巡邏，並正式向工務局申請「全天候行人專用時相」，確保人車完全隔開。
+
+這位老志工十幾年來默默守護孩子，我們的孩子是如此乖巧。學校痛失珍寶，我們將傾盡全校之力，陪家屬度過最黑暗的時刻，守護剩下的人，謝謝大家。`
+        },
+        {
+            id: 36,
+            role: "新聞發言人",
+            category: "危機發言",
+            title: "您是新聞發言人，有女學生家長向媒體投訴，學校管樂團指導老師對女學生不當肢體接觸，甚至出言威脅不得聲張，身心嚴重受創，請向媒體說明學校的處理方式。",
+            outline: [
+                "零容忍態度與即時停止聘約：本校對任何侵害學童事件「零容忍」。獲知此案即刻停止該管樂指導老師在本校的一切職務，並嚴厲禁止其與樂團任何師生私下接觸。",
+                "啟動法定性平程序與司法通報：依法在24小時內完成校安與社政通報，成立性平調查小組聘請外部法律、特教專家獨立調查事實事實真相，若查證屬實將送交全國不適任教師系統、永不錄用，絕不包庇護短。",
+                "全天候心理創傷辅導：輔導室專責心理諮商師介入、主動關懷其身心復原、保護其隱私與就學權利不因媒體關注受擾。",
+                "防堵盲區安全死角：檢視管樂教室，維持教學透明，設置求助專線。"
+            ],
+            keywords: ["侵害零容忍", "停聘與依法通報", "獨立外部調查", "創傷復原輔導", "絕不姑息護短"],
+            tips: "涉及外部約聘人員對學生侵害，學校要以『最雷厲風行的停聘查辦』來消弭公眾怒火。緊密結合性平法與兒少法，彰顯保護兒少的絕對界線。",
+            draft: `各位媒體朋友，大家早安：
+
+我是本校新聞發言人。針對家長向媒體控訴、指稱本校外聘管樂團指導老師涉嫌對女學生進行不當肢體接觸、甚至出言威脅的投訴，學校秉持「侵害兒少零容忍、誠實面對不包庇、全面保護被害人」的最高原則，向社會大眾鄭重說明。
+
+本校在獲知訊息的第一時間，已召開緊急危機應變會議，並採取以下決然措施：
+
+第一，【即刻終止聘約、全面隔離限制】：
+學校已於昨夜決議，即刻無限期終止該外聘管樂團指導老師在本校的一切教學合約，嚴格禁止其進入校園、禁止其以任何實體或線上社群通訊管道聯繫樂團的任何學生與家長，實施全面隔離。
+
+第二，【依法通報、啟動外部獨立性平調查】：
+本案已於24小時法定時限內，完成了校安與兒少保護的社政通報。學校性別平等教育委員會（性平會）今早召開緊急會議，成立「專案調查小組」。為了確保公正，我們將全部聘請外部的法律、性平及心理專家進行獨立調查。若查證屬實，將依法移送司法偵辦，並提報至「全國不適任教育人員系統」，使其永不錄用，絕不姑息、護短！
+
+第三，【輔導室「高感性諮商關懷」全面介入】：
+我們已指派專責心理諮商師，對受害女學生及其家長提供一對一的創傷心輔重建、給予最安心的保護。我們承諾，絕對會嚴密保密，保護孩子隱私與受教權，絕不讓孩子因為媒體關注而受到二次傷害。
+
+第四，【體檢校園盲區，強化訓練透明】：
+總務處今早起全面體檢管樂團、體育隊等所有特長訓練室的監視設備，嚴格要求訓練期間維持大門及窗戶可視化，落實防呆機制。
+
+守護孩子是教育的尊嚴與底線。學校會以最嚴厲、最透明的程序查辦此案，給家長與社會一個交代。謝謝大家。`
+        },
+        {
+            id: 37,
+            role: "新聞發言人",
+            category: "危機發言",
+            title: "您是新聞發言人，學校桌球隊發生外聘教練毆打體罰學生致使受傷事件，家長拿驗傷單投訴媒體，請向媒體說明學校的處理方式。",
+            outline: [
+                "捍衛無暴力校園：本校堅決捍衛「校園零暴力、零體罰」原則。對體罰學童致傷事件，表示最深刻痛心與歉意。",
+                "立即解聘不姑息：已於事發當下立即停止該外聘教練與球隊之教學合約，嚴格禁止進入校區，並移送警方與教育主管機關依兒少法及不適任教練法規裁罰。",
+                "主動關懷就醫與心理重塑：指派主任、校護家訪探視慰問，提供醫療補償與保險。輔導室專人入球隊，輔導球員創傷後壓力，重塑陽光、正向體育競賽精神。",
+                "教練遴聘管理精進規劃：往後遴聘教練嚴審前科與管教經歷、增設訓練場地監控數位設備與家長觀課制度。"
+            ],
+            keywords: ["校園零體罰零暴力", "立即終止教練聘約", "兒少法與不適任移送", "心理健康重塑", "透明體育訓練"],
+            tips: "外聘教練體罰事件極其嚴重。發言人除重申解聘外，更要指出行政如何介入重建體育班/桌球隊孩子的『安全感與運動熱情』，避免二度心靈創傷。",
+            draft: `各位媒體朋友，大家早安：
+
+我是本校發言人。針對本校桌球隊外聘訓練教練涉嫌毆打、體罰學生並致使受傷的遺憾事件，學校全體行政團隊深感震驚、痛心與無比歉意。
+
+在民主與法治的校園裡，「零體罰、零暴力、人權保障」是絕對不可跨越的紅線。對任何假借訓練之名、行暴力體罰之實的行為，學校抱持最堅決的【零容忍態度】。我們在接獲家長反映並取得驗傷單的當下，已採取以下強硬處置：
+
+第一，【即刻開除解聘，移送司法與行政裁罰】：
+學校已於今早正式解除該外聘桌球教練的一切聘用合約，並通報至教育局。我們也正全力配合家長，將相關監視錄影與具體事證移交警方，依《兒童及少年福利與權益保障法》及《不適任體育教練通報系統》嚴厲追究其法律與行政責任，使其無法再踏入體育界。
+
+第二，【家訪探視慰問，全力協助復原與急難險理賠】：
+校長已於今早，親自帶同輔導主任、校護前往受傷孩子家中慰問，致送急難救助金，並全力協調公共意外責任險的最高限額理賠，確保醫療照護萬無一失。
+
+第三，【球隊心理重建，防範創傷後症候群】：
+為了不讓體罰陰影毀了孩子熱愛的運動夢想，輔導組諮商心理師今早正式進駐桌球隊，進行班級輔導與一對一諮詢，重塑「陽光、健康、正向」的桌球運動與競賽精神。
+
+第四，【精進教練遴聘管理制度】：
+總務處未來將在新教練聘用合約中，強制加入「反暴力防體罰」之高額違約條款、严密查核過往管教經歷。同時，在練習館內架設「無盲區高畫質數位雲端監視系統」，開放家長在特定時間在線上「觀課觀練」，以透明管理保障學生安全。
+
+我們向受傷的學生、家長，致上最深沉的道歉。學校會拿出最負責的行動，重新打造一個讓孩子安心運動的陽光校園。謝謝大家。`
+        },
+        {
+            id: 38,
+            role: "新聞發言人",
+            category: "危機發言",
+            title: "您是新聞發言人，某日課堂中1名六年級學生不滿老師管教，情緒失控，徒手毆打老師數拳，造成老師多處擦挫傷，同學以手機錄下整個過程上傳網路，請向媒體說明學校的處理方式。",
+            outline: [
+                "深表遺憾與高度重視：不容許任何校園暴力，但教育不只懲處，更重在找出根源、安定親師生。",
+                "即時介入與保護老師：行政團隊第一時間介入，協助受傷教師就醫、給予公傷假及法律心理支持；通知涉案家長到校配合處理。",
+                "輔導涉案學童與關懷全班：輔導室深入探尋失控原因，提供情緒管理。針對錄影上傳，協調家長迅速下架，加強資訊倫理法治教育，呼籲各界切勿轉傳。"
+            ],
+            keywords: ["校園肢體衝突", "教師尊嚴與安全保障", "心理關懷輔導啟動", "資訊倫理防制轉傳", "預防校園暴力機制"],
+            tips: "此案例同時涉及『教師權益受侵害』與『未成年學生犯錯輔導』。發言人必須站穩『保護老師、輔導學生、安定家長、誠實面對』四原則，平衡教育與法律界線。",
+            draft: `各位媒體朋友大家好，我是本校發言人教務主任：
+
+針對本校六年級學生於課堂中因情緒失控與教師發生肢體衝突事件，學校深表遺憾，也高度重視此案。
+
+事件發生後，學校立即啟動校安通報機制，由行政團隊第一時間介入處理，協助受傷教師就醫並提供必要支持，同時通知家長到校了解事件經過，確保現場學生安全及教學秩序恢復正常。
+
+對於涉案學生，學校已由輔導室啟動輔導機制，結合導師、家長及相關專業人員，深入了解學生情緒失控的原因，提供情緒管理及行為輔導。我們認為任何暴力行為都不被允許，但教育的目的不只是懲處，更重要的是協助學生學習負責任的行為。
+
+此外，針對學生錄製影片並上傳網路部分，學校已請家長協助下架相關影片，並加強學生資訊倫理及法治教育。由於事件涉及未成年學生及教師個人權益，懇請各界不要轉傳相關影像，避免造成當事人二度傷害。
+
+學校一向秉持維護教師尊嚴、保障學生受教權及建構友善校園的理念處理相關事件。後續除依規定完成調查與處理外，也將全面檢視校園輔導、安全及危機處理機制，避免類似事件再次發生。
+
+「身為學校行政團隊的一員，我們會秉持『保護老師、輔導學生、安定家長、誠實面對社會』的原則處理本案，讓危機成為教育的轉機。」
+
+感謝各界關心與指教。`
+        },
+        {
+            id: 39,
+            role: "新聞發言人",
+            category: "危機發言",
+            title: "您是新聞發言人，學校1名網網紅學生，因網路霸凌發生自殤未遂事件，媒體聞風而至，請向媒體說明學校的處理方式。",
+            outline: [
+                "生命安全與健康最優先：對自傷未遂深感不捨，第一時間協助送醫及家屬陪伴，學生生命穩定。",
+                "依法通報調查霸凌真相：完成校安通報，秉持公正客觀法理啟動網路霸凌防制與防範機制，釐清事實不預設責任歸屬。",
+                "全方位心理關懷諮商輔導：輔導室專人常駐，班級與同學實施減壓團體輔導，保護當事人隱私與拒絕任何二度傷害。"
+            ],
+            keywords: ["生命安全最優", "網路霸凌防制通報", "悲傷心理創傷重建", "當事人隱私保護", "生命關懷與求助系統"],
+            tips: "自傷危機發言需極度小心。務必遵循『生命優先、關懷陪伴、依法處理、預防再發』原則，強調對孩子健康的重塑與對網霸事件不推諉、依法釐清的立場。",
+            draft: `各位媒體朋友，大家好。 針對本校一名學生發生自傷未遂事件，學校深感不捨，也非常關心學生目前的身 心狀況。我們已第一時間啟動校園危機處理機制，並以維護學生生命安全與身心 健康作為最優先的工作。 事件發生後，學校立即協助學生就醫，並主動聯繫家長，由行政團隊及輔導人員 持續陪伴學生及家屬，提供必要的協助與支持。目前學生已接受醫療照護，學校 也將持續關心後續復原情形。 針對外界關心學生疑似遭受網路霸凌一事，學校已依規定完成校安通報，並同步 了解事件經過。如涉及校園霸凌或其他相關事件，將依法啟動調查程序，秉持客 觀、公正的原則釐清事實，並依調查結果辦理。在調查完成前，學校不會預設事 件原因 or 責任歸屬。 此外，輔導室已立即啟動心理關懷機制，除持續陪伴該名學生及家長外，也將視 需要對班級同學及相關學生提供心理支持與團體輔導，避免事件造成更多學生的 心理衝擊。 我們也特別呼籲社會大眾及媒體朋友，在報導及分享相關訊息時，請尊重學生及 家屬的隱私，避免揭露個人身分或散播未經查證的資訊，避免造成當事人及家屬 二次傷害。 未來，學校將持續加強生命教育、社會情緒學習、網路素養及反霸凌教育，建立 學生求助支持系統，鼓勵學生遇到困難時勇於向師長、家長或輔導人員求助，讓 每位孩子都知道，當遇到困難時，自己並不孤單。 最後，學校會秉持**「生命優先、關懷陪伴、依法處理、預防再發」**的原則， 持續陪伴學生及家屬，共同協助孩子穩定身心、回到正常的學習與生活。謝謝大 家。`
+        },
+        {
+            id: 40,
+            role: "新聞發言人",
+            category: "危機發言",
+            title: "您是新聞發言人，學校圍牆邊的高大樹木長久未修剪，某日強風時連根拔起樹枝斷裂，經過的機車騎士被壓傷生命垂危，請向媒體說明學校的處理方式。",
+            outline: [
+                "新聞稿發表：代表校方官方發表聲明，誠實定義『校樹傾倒壓傷社區騎士』嚴重問題與細節。",
+                "先處理危機，不先究責：不先爭辯是否為天災強風。第一時間全力配合醫治騎士、指派專人住院陪伴、主動全額支付醫療開銷、檢測周邊危樹，責任與保險理賠後續法理釐清。",
+                "合夥人與社區信任：承諾向家長合夥人與社區透明公開巡檢履歷，架設防衛線。",
+                "有力結尾Slogan：『面對危機，我們誠實擔當；守護安全，我們寸步不讓！』"
+            ],
+            keywords: ["路樹傾倒新聞稿", "先處理危機不先究責", "教育合夥人與社區", "樹木數位履歷", "責任承擔"],
+            tips: "本題屬硬體故障傷人危機。發言人務必代表學校團隊「我們」，先全力救人與防堵，切忌推拖強風責任，展現大度擔當。",
+            draft: `【XX國小路樹強風傾倒意外事件 說明新聞稿】
+各位媒體朋友、親愛的家長合夥人們，大家好。我們是XX國小行政團隊。
+
+昨日午間，本校圍牆旁一株老榕樹因強陣風連根傾倒，不幸壓傷路過騎士、導致其生命垂危。對於此起嚴重意外，我們深感震驚與悲痛。在此，我們向受傷騎士、家屬以及關心此事的社區合夥人們，致上最深沉的歉意。
+
+以下，我們向大眾清楚定義問題與目前的救治細節：
+昨日中午十二點二十五分，一株高大榕樹在強風中倒塌並壓住一名騎士。本校校警、巡視主任第一時間奔至現場，通報119、協助實施路段管制，並於十二點三十二分順利將騎士送往急診。目前騎士在加護病房，生命跡象穩定。
+
+我們秉持「先全力處理危机、不先究責與推託」的絕對原則，目前已實施以下處置：
+第一、指派專責總務主任與健康中心主任，二十四小時在醫院陪同家屬，承諾騎士後續的救治與照護費用，將由我們學校之公共責任險與行政急難金全額、先行預支承擔，確保家屬無後顧之憂。
+第二、我們連夜動員樹藝專家，對校內圍牆旁的其餘98棵大樹進行超高規格安全體檢、預防性修剪，阻斷任何二次倒塌。
+第三、全力配合檢警，主動提供監視器畫面。我們不推諉、不卸責。
+
+家長與社區是我們教育的重要合夥人。未來，我們將全面建置「校樹數位履歷 QR-Code 系統」，提高養護巡檢頻率為每季一次，並將巡查記錄線上透明公開，接受合夥人共同監督。
+
+「面對危機，我們誠實擔裝；守護孩子與社區安全，我們寸步不讓！」
+謝謝大家。`
+        },
+        {
+            id: 41,
+            role: "新聞發言人",
+            category: "危機發言",
+            title: "您是新聞發言人，學校發生5位4年級學生誤食具毒性油桐花籽出現嘔吐、腹瀉等中毒症狀，請向媒體說明緊急救護處理及後續植栽管理計畫。",
+            outline: [
+                "新聞稿宣告：發表聲明，誠實定義『好奇誤食微毒性油桐花籽』事件與中毒細節。",
+                "先處理危機，不先究責：不先指責學生調皮。優先報告洗胃、派員常駐、連夜動員全校清除落果，後續責任依法歸屬。",
+                "合夥人親師聯防：呼籲家長合夥人共同灌輸辨識有毒植物。總務處啟動有毒植栽遷移與警示牌設置。",
+                "有力Slogan：『校園生態重安全，親師聯防守護甜；我們用心，家長放心！』"
+            ],
+            keywords: ["有毒植物新聞稿", "先處理危機不先究責", "落果清除", "教育合夥人", "安全植栽優化"],
+            tips: "中毒危機首重當下處置與中長期植栽安全源頭管理。以『我們』展現跨處室通力合作的效率與誠意。",
+            draft: `【XX國小學生誤食油桐花籽中毒事件 處置新聞稿】
+各位媒體朋友大家好，我們是XX國小。
+
+今天中午，本校發生五名四年級學生因好奇而不慎誤食油桐花籽、出現食物中毒不適之意外。我們對此表示深刻的自責，並已在第一時間啟動跨處室應變機制。
+
+首先，我們向大眾定義事件問題與目前的細節：
+今日十二點半，五名學童在操場角落遊玩時，出於好奇撿拾地上的油桐花籽分食。隨後陸續反映腹痛、嘔吐、腹瀉。班導師第一時間护送至健康中心，校護立即實施催吐並叫救護車送醫。經急診洗胃後，目前五位孩子的意識非常清楚、生命跡象皆十分穩定，請大家放心。
+
+我們本著「先處理生命危機、不先究責」原則，目前已立即實施三項補救措施：
+第一、指派學務處與教務處主任常駐急診室陪伴家長，保證提供最周延的醫療與平安保險理賠。
+第二、總務處已於事發後半小時內，召集工友與志工，將校園內所有油桐及變葉木、黃金葛等微毒性植物掉落的落果與枯葉，進行全面掃蕩與清除。
+第三、我們已擬定「有毒植栽優化遷移計畫」，近期將有毒或敏感植栽遷移至管制生態區，並設立醒目的「骷髏警告警示牌」進行實境安全教育。
+
+家長是我們教育的最佳合夥人。我們也將與家長合夥人合作，引導孩子了解「大自然美麗與危險並存」的道理，落實人身防護。
+
+「校園生態重安全，親師聯防守護甜；我們用心，合夥人最放心！」
+謝謝大家。`
+        }
+    ];
+
+    // 系統狀態變數
+    let currentIdx = 0; 
+    let filteredDatabase = [...database];
+    let starredList = JSON.parse(localStorage.getItem('starred_questions')) || [];
+    let excludedList = JSON.parse(localStorage.getItem('excluded_questions')) || [];
+    let isStarredOnlyMode = false;
+    let showExcludedMode = false;
+    let timerInterval = null;
+    let remainingTime = 120; 
+    let isTimerRunning = false;
+    let currentTimerPhase = 'prepare'; 
+    let originalQuestionId = 1; // 錨定原題題號
+
+    // 初始化
+    window.onload = function() {
+        loadUserInfo();
+        updateExcludedCounter();
+        applyFilters();
+        loadCurrentQuestion();
+        
+        window.addEventListener('resize', () => {
+            setTimeout(drawMindmapLines, 100);
+        });
+    }
+
+    // 儲存與載入考生個人化資訊
+    function saveUserInfo() {
+        localStorage.setItem('user_class', document.getElementById('user-class').value);
+        localStorage.setItem('user_name', document.getElementById('user-name').value);
+    }
+    
+    function loadUserInfo() {
+        document.getElementById('user-class').value = localStorage.getItem('user_class') || 'B班';
+        document.getElementById('user-name').value = localStorage.getItem('user_name') || '王小明';
+    }
+
+    // 自訂 Toast 提示系統 (完全避免 alert() 造成編譯與使用者體驗問題)
+    function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        
+        // 樣式配置
+        const baseClass = "px-4 py-3 rounded-xl shadow-lg text-white text-xs font-bold flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0";
+        const typeClass = type === 'success' 
+            ? 'bg-emerald-500 border border-emerald-400' 
+            : type === 'error' 
+                ? 'bg-rose-500 border border-rose-400' 
+                : 'bg-amber-500 border border-amber-400';
+        
+        toast.className = `${baseClass} ${typeClass}`;
+        
+        const icon = type === 'success' 
+            ? '<i class="fa-solid fa-circle-check"></i>' 
+            : type === 'error' 
+                ? '<i class="fa-solid fa-triangle-exclamation"></i>' 
+                : '<i class="fa-solid fa-bell"></i>';
+        
+        toast.innerHTML = `${icon} <span>${message}</span>`;
+        container.appendChild(toast);
+        
+        // 動態淡入
+        setTimeout(() => {
+            toast.classList.remove('translate-y-2', 'opacity-0');
+        }, 10);
+        
+        // 自動淡出
+        setTimeout(() => {
+            toast.classList.add('opacity-0', 'translate-y-[-10px]');
+            setTimeout(() => {
+                toast.remove();
+            }, 300);
+        }, 3000);
+    }
+
+    // 口試開場示範語音朗讀
+    function speakOpening() {
+        const userClass = document.getElementById('user-class').value || 'B班';
+        const userName = document.getElementById('user-name').value || '王小明';
+        const q = filteredDatabase[currentIdx];
+        if (!q) return;
+        
+        const textToSpeak = `我是 ${userClass} ${userName}，抽到的是第 ${q.id} 題。讀題。${q.title}`;
+        
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel(); 
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            utterance.lang = 'zh-TW';
+            utterance.rate = 0.92; // 稍微放慢，呈现主任之穩健
+            window.speechSynthesis.speak(utterance);
+            showToast("正播放朗讀起手式...", "info");
+        } else {
+            showToast("您的瀏覽器不支援 Speech API，您可以直接在腦中默演！", "warning");
+        }
+    }
+
+    // 關鍵字搜尋與星號篩選
+    function applyFilters() {
+        const searchVal = document.getElementById('search-q').value.toLowerCase().trim();
+
+        filteredDatabase = database.filter(q => {
+            if (!showExcludedMode && excludedList.includes(q.id)) return false;
+            if (showExcludedMode && !excludedList.includes(q.id)) return false;
+            if (isStarredOnlyMode && !starredList.includes(q.id)) return false;
+            
+            if (searchVal !== '') {
+                const titleMatch = q.title.toLowerCase().includes(searchVal);
+                const tipsMatch = q.tips && q.tips.toLowerCase().includes(searchVal);
+                const roleMatch = q.role.toLowerCase().includes(searchVal);
+                const categoryMatch = q.category.toLowerCase().includes(searchVal);
+                if (!titleMatch && !tipsMatch && !roleMatch && !categoryMatch) return false;
+            }
+            return true;
+        });
+
+        const totalPoolSize = showExcludedMode ? excludedList.length : (database.length - excludedList.length);
+        document.getElementById('filtered-count').innerText = `${filteredDatabase.length}/${totalPoolSize}`;
+        renderQuestionList();
+
+        if (filteredDatabase.length > 0) {
+            currentIdx = 0;
+            originalQuestionId = filteredDatabase[currentIdx].id;
+            loadCurrentQuestion();
+        } else {
+            displayEmptyState();
+        }
+    }
+
+    function renderQuestionList() {
+        const listContainer = document.getElementById('question-list-container');
+        listContainer.innerHTML = '';
+
+        filteredDatabase.forEach((q, index) => {
+            const isCurrent = (index === currentIdx);
+            const isStarred = starredList.includes(q.id);
+            const isExcluded = excludedList.includes(q.id);
+            
+            const btn = document.createElement('button');
+            btn.className = `w-full text-left p-3 rounded-xl border transition-all flex items-start gap-2 text-xs font-medium ${
+                isCurrent 
+                ? 'bg-brand-600 text-white border-brand-600 shadow-md shadow-brand-600/10' 
+                : isExcluded 
+                    ? 'bg-rose-50/40 text-slate-400 border-rose-100 line-through hover:bg-rose-50/80'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+            }`;
+            btn.onclick = () => {
+                currentIdx = index;
+                originalQuestionId = q.id;
+                loadCurrentQuestion();
+            };
+
+            const starIconClass = isStarred ? 'fa-solid fa-star text-amber-500' : 'fa-regular fa-star text-slate-400';
+
+            btn.innerHTML = `
+                <span class="font-bold flex-shrink-0 w-8 text-center px-1 py-0.5 rounded ${isCurrent ? 'bg-brand-500 text-white' : isExcluded ? 'bg-rose-100 text-rose-500' : 'bg-slate-200 text-slate-600'}">
+                    #${q.id}
+                </span>
+                <span class="flex-grow line-clamp-2">${q.title}</span>
+                <span onclick="event.stopPropagation(); toggleStarList(${q.id})" class="flex-shrink-0 hover:scale-125 transition-all p-0.5">
+                    <i class="${starIconClass}"></i>
+                </span>
+            `;
+            listContainer.appendChild(btn);
+        });
+    }
+
+    function loadCurrentQuestion() {
+        if (filteredDatabase.length === 0) return;
+        const q = filteredDatabase[currentIdx];
+
+        document.getElementById('badge-id').innerText = `題號 #${q.id}`;
+        document.getElementById('badge-category').innerText = q.category;
+        document.getElementById('badge-role').innerText = q.role;
+        document.getElementById('card-title').innerText = q.title;
+        document.getElementById('opening-id').innerText = q.id.toString().padStart(2, '0');
+
+        // 星號收藏
+        const starIcon = document.getElementById('star-current-icon');
+        starIcon.className = starredList.includes(q.id) ? 'fa-solid fa-star text-amber-500' : 'fa-regular fa-star';
+
+        // 排除管理
+        const excludeIcon = document.getElementById('exclude-current-icon');
+        const excludeBtn = document.getElementById('exclude-current-btn');
+        if (excludedList.includes(q.id)) {
+            excludeIcon.className = "fa-solid fa-eye-slash text-rose-500";
+            excludeBtn.title = "目前已移出，點擊加回題庫";
+            excludeBtn.classList.add('border-rose-200', 'bg-rose-50');
+        } else {
+            excludeIcon.className = "fa-solid fa-eye text-slate-400";
+            excludeBtn.title = "點擊從題庫中排除此題";
+            excludeBtn.classList.remove('border-rose-200', 'bg-rose-50');
+        }
+
+        // 答題架構
+        const stepsContainer = document.getElementById('outline-steps');
+        stepsContainer.innerHTML = '';
+        const outlineToUse = q.outline && q.outline.length > 0 ? q.outline : [
+            "行政起手式與情感同理：以同理心出發，說明事件的重要性和對師生、社區的關懷。",
+            "釐清政策法規依據：申明上級規範之核心安全與法治基準。",
+            "具體行政精進作為：細緻點出短、中、長期的具體解決手段，體現主任之規劃協調力。",
+            "親師共建鐵三角展望：重申學校不會推諉、承諾作為導師的最堅實後盾，攜手捍衛安全。"
+        ];
+        outlineToUse.forEach(step => {
+            const li = document.createElement('li');
+            li.innerHTML = step;
+            stepsContainer.appendChild(li);
+        });
+
+        // 關鍵字
+        const keywordsContainer = document.getElementById('outline-keywords');
+        keywordsContainer.innerHTML = '';
+        const keywordsToUse = q.keywords && q.keywords.length > 0 ? q.keywords : ["生命安全優先", "依法通報與處置", "行政全力減負", "親師信任共構"];
+        keywordsToUse.forEach(kw => {
+            const span = document.createElement('span');
+            span.className = 'bg-emerald-50 text-emerald-700 text-[11px] font-bold px-2 py-1 rounded border border-emerald-100/60';
+            span.innerText = kw;
+            keywordsContainer.appendChild(span);
+        });
+
+        // 提示
+        document.getElementById('outline-tips').innerText = q.tips || "此類考題著重於『行政支持』、『危機溝通』及『跨處室資源整合』。";
+
+        // 擬答口說稿
+        const draftContainer = document.getElementById('draft-text');
+        if (q.draft && q.draft.trim() !== '') {
+            draftContainer.innerText = q.draft;
+        } else {
+            draftContainer.innerHTML = `
+                <div class="text-center py-8 text-slate-400">
+                    <i class="fa-solid fa-face-smile text-3xl mb-2 text-slate-300"></i>
+                    <p class="text-xs">本題目前為空白共編題。</p>
+                    <p class="text-[11px] text-brand-accent font-bold mt-1">
+                        💡 點擊下方【AI 智慧擬答】，教練會立刻為您生成大師級口說擬答！
+                    </p>
+                </div>
+            `;
+        }
+
+        document.getElementById('practice-note').value = localStorage.getItem(`note_q_${q.id}`) || '';
+        renderQuestionList();
+        document.getElementById('ai-response-box').classList.add('hidden');
+        generateMindMap(q);
+    }
+
+    function updateExcludedCounter() {
+        document.getElementById('excluded-count').innerText = excludedList.length;
+    }
+
+    function toggleExcludeCurrent() {
+        if (filteredDatabase.length === 0) return;
+        const q = filteredDatabase[currentIdx];
+        const index = excludedList.indexOf(q.id);
+
+        if (index === -1) {
+            excludedList.push(q.id);
+            showToast(`已將 題號 #${q.id} 移出題庫`, "warning");
+        } else {
+            excludedList.splice(index, 1);
+            showToast(`已將 題號 #${q.id} 重新加入題庫`, "success");
+        }
+        localStorage.setItem('excluded_questions', JSON.stringify(excludedList));
+        updateExcludedCounter();
+
+        applyFilters();
+        if (filteredDatabase.length > 0) {
+            currentIdx = Math.min(currentIdx, filteredDatabase.length - 1);
+            loadCurrentQuestion();
+        } else {
+            displayEmptyState();
+        }
+    }
+
+    function toggleShowExcluded() {
+        showExcludedMode = !showExcludedMode;
+        const btn = document.getElementById('btn-show-excluded');
+        const icon = document.getElementById('icon-show-excluded');
+        
+        if (showExcludedMode) {
+            btn.className = "text-brand-500 font-bold transition-colors flex items-center gap-1.5";
+            icon.className = "fa-solid fa-eye text-brand-500 animate-pulse";
+            btn.innerHTML = `<i class="fa-solid fa-eye text-brand-500 animate-pulse" id="icon-show-excluded"></i> 檢視已排除 (<span id="excluded-count" class="text-rose-500">${excludedList.length}</span>)`;
+        } else {
+            btn.className = "hover:text-brand-500 transition-colors flex items-center gap-1.5";
+            icon.className = "fa-solid fa-eye-slash text-slate-400";
+            btn.innerHTML = `<i class="fa-solid fa-eye-slash text-slate-400" id="icon-show-excluded"></i> 查看已排除 (<span id="excluded-count" class="text-rose-500">${excludedList.length}</span>)`;
+        }
+        applyFilters();
+    }
+
+    function resetExcluded() {
+        excludedList = [];
+        localStorage.setItem('excluded_questions', JSON.stringify([]));
+        updateExcludedCounter();
+        showExcludedMode = false;
+        
+        const btn = document.getElementById('btn-show-excluded');
+        btn.className = "hover:text-brand-500 transition-colors flex items-center gap-1.5";
+        btn.innerHTML = `<i class="fa-solid fa-eye-slash text-slate-400" id="icon-show-excluded"></i> 查看已排除 (<span id="excluded-count" class="text-rose-500">0</span>)`;
+        
+        showToast("已將所有被排除題目重新加回題庫！", "success");
+        applyFilters();
+    }
+
+    function generateMindMap(currentQ) {
+        const centerNode = document.getElementById('node-center');
+        const centerId = document.getElementById('node-center-id');
+        const centerRole = document.getElementById('node-center-role');
+        const centerFlag = document.getElementById('node-center-flag');
+
+        centerId.innerText = `#${currentQ.id}`;
+        centerRole.innerText = currentQ.role;
+
+        if (currentQ.id !== originalQuestionId) {
+            centerNode.className = "absolute z-10 w-24 h-24 md:w-28 md:h-28 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex flex-col justify-center items-center text-center p-2.5 border-4 border-white shadow-xl shadow-amber-500/30 cursor-pointer hover:scale-105 active:scale-95 transition-all duration-300";
+            centerFlag.innerHTML = `<span class="bg-slate-900/80 text-white text-[8px] px-1.5 py-0.5 rounded-full font-black animate-bounce"><i class="fa-solid fa-arrow-rotate-left"></i> 回原題#${originalQuestionId}</span>`;
+        } else {
+            centerNode.className = "absolute z-10 w-24 h-24 md:w-28 md:h-28 rounded-full bg-gradient-to-br from-brand-600 to-brand-700 flex flex-col justify-center items-center text-center p-2.5 border-4 border-amber-500 shadow-xl shadow-brand-500/20 transition-all duration-300";
+            centerFlag.innerHTML = `<span class="text-[9px] uppercase font-black tracking-wider text-amber-400">當前本題</span>`;
+        }
+
+        // 計算相似關聯
+        const candidates = database
+            .filter(q => q.id !== currentQ.id)
+            .map(q => {
+                let score = 0;
+                let reason = "";
+                if (q.category === currentQ.category) {
+                    score += 5;
+                    reason = "同類題型";
+                }
+                if (q.role === currentQ.role) {
+                    score += 3;
+                    reason = reason ? reason + "•同角色" : "相同角色";
+                }
+                const overlap = q.keywords.filter(kw => currentQ.keywords.includes(kw));
+                if (overlap.length > 0) {
+                    score += overlap.length * 2;
+                    reason = reason ? reason + "•同特徵" : "相似情境";
+                }
+                return { q, score, reason: reason || "校園實務" };
+            })
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 4);
+
+        candidates.forEach((cand, idx) => {
+            const nodeIdx = idx + 1;
+            const satEl = document.getElementById(`node-sat-${nodeIdx}`);
+            const idEl = document.getElementById(`node-sat-${nodeIdx}-id`);
+            const labelEl = document.getElementById(`node-sat-${nodeIdx}-label`);
+
+            satEl.dataset.id = cand.q.id;
+            idEl.innerText = `#${cand.q.id}`;
+            
+            const shortTitle = cand.q.title.replace("您是", "").substring(0, 8) + "...";
+            labelEl.innerText = shortTitle;
+            labelEl.title = cand.q.title;
+        });
+
+        setTimeout(drawMindmapLines, 150);
+    }
+
+    function clickCenterNode() {
+        const q = filteredDatabase[currentIdx];
+        if (q.id !== originalQuestionId) {
+            switchToQuestion(originalQuestionId, false);
+        }
+    }
+
+    function drawMindmapLines() {
+        const svg = document.getElementById('mindmap-svg');
+        if (!svg) return;
+        
+        const defs = svg.querySelector('defs');
+        svg.innerHTML = '';
+        if (defs) svg.appendChild(defs);
+
+        const centerNode = document.getElementById('node-center');
+        const satellites = document.querySelectorAll('.node-satellite');
+        if (!centerNode || satellites.length === 0) return;
+
+        const svgRect = svg.getBoundingClientRect();
+        const centerRect = centerNode.getBoundingClientRect();
+        
+        const centerX = (centerRect.left + centerRect.width / 2) - svgRect.left;
+        const centerY = (centerRect.top + centerRect.height / 2) - svgRect.top;
+
+        satellites.forEach(sat => {
+            const satRect = sat.getBoundingClientRect();
+            const satX = (satRect.left + satRect.width / 2) - svgRect.left;
+            const satY = (satRect.top + satRect.height / 2) - svgRect.top;
+
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', satX);
+            line.setAttribute('y1', satY);
+            line.setAttribute('x2', centerX);
+            line.setAttribute('y2', centerY);
+            line.setAttribute('stroke', '#e67e22'); 
+            line.setAttribute('stroke-width', '1.5');
+            line.setAttribute('stroke-dasharray', '5 3');
+            line.setAttribute('marker-end', 'url(#arrow)'); 
+            svg.appendChild(line);
+        });
+    }
+
+    function switchToQuestion(id, isFromMindMap = false) {
+        const targetId = parseInt(id, 10);
+        if (!isFromMindMap) {
+            originalQuestionId = targetId;
+        }
+
+        let idx = filteredDatabase.findIndex(q => q.id === targetId);
+        if (idx !== -1) {
+            currentIdx = idx;
+            loadCurrentQuestion();
+        } else {
+            if (isStarredOnlyMode) toggleStarredFilter();
+            document.getElementById('search-q').value = '';
+            filteredDatabase = [...database];
+            currentIdx = filteredDatabase.findIndex(q => q.id === targetId);
+            loadCurrentQuestion();
+        }
+
+        document.getElementById('card-main').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function displayEmptyState() {
+        document.getElementById('card-title').innerText = "查無符合篩選條件的題目 💡";
+        document.getElementById('badge-id').innerText = "#00";
+        document.getElementById('badge-category').innerText = "無資料";
+        document.getElementById('badge-role').innerText = "無資料";
+        document.getElementById('outline-steps').innerHTML = "<li>請在左側搜尋框調整過濾條件。</li>";
+        document.getElementById('outline-keywords').innerHTML = "";
+        document.getElementById('outline-tips').innerText = "無提示";
+        document.getElementById('draft-text').innerHTML = "<p class='text-slate-400 text-xs text-center py-6'>無資料</p>";
+    }
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+        document.getElementById(`content-${tabId}`).classList.remove('hidden');
+
+        document.querySelectorAll('nav button').forEach(btn => {
+            btn.className = "border-transparent text-slate-500 hover:text-slate-700 border-b-2 px-3 py-2 text-sm font-bold flex items-center gap-2";
+        });
+
+        const activeBtn = document.getElementById(`tab-${tabId}`);
+        activeBtn.className = "border-brand-500 text-brand-600 border-b-2 px-3 py-2 text-sm font-bold flex items-center gap-2";
+
+        if (tabId === 'speech') {
+            setTimeout(drawMindmapLines, 100);
+        }
+    }
+
+    function previousQuestion() {
+        if (filteredDatabase.length === 0) return;
+        currentIdx = (currentIdx - 1 + filteredDatabase.length) % filteredDatabase.length;
+        originalQuestionId = filteredDatabase[currentIdx].id;
+        loadCurrentQuestion();
+    }
+
+    function nextQuestion() {
+        if (filteredDatabase.length === 0) return;
+        currentIdx = (currentIdx + 1) % filteredDatabase.length;
+        originalQuestionId = filteredDatabase[currentIdx].id;
+        loadCurrentQuestion();
+    }
+
+    function drawRandom() {
+        if (database.length === 0) return;
+        if (isStarredOnlyMode) toggleStarredFilter();
+        document.getElementById('search-q').value = '';
+        filteredDatabase = [...database];
+        
+        currentIdx = Math.floor(Math.random() * filteredDatabase.length);
+        originalQuestionId = filteredDatabase[currentIdx].id;
+        
+        const card = document.getElementById('card-main');
+        card.classList.add('scale-95', 'opacity-30');
+        setTimeout(() => {
+            loadCurrentQuestion();
+            card.classList.remove('scale-95', 'opacity-30');
+            showToast("命運抽題完成！", "info");
+        }, 150);
+    }
+
+    function shuffleAndSelect() {
+        if (filteredDatabase.length === 0) return;
+        currentIdx = Math.floor(Math.random() * filteredDatabase.length);
+        originalQuestionId = filteredDatabase[currentIdx].id;
+        loadCurrentQuestion();
+    }
+
+    function toggleStarCurrent() {
+        if (filteredDatabase.length === 0) return;
+        const qId = filteredDatabase[currentIdx].id;
+        toggleStarList(qId);
+    }
+
+    function toggleStarList(id) {
+        const index = starredList.indexOf(id);
+        if (index === -1) {
+            starredList.push(id);
+            showToast(`已將 題號 #${id} 加入收藏`, "success");
+        } else {
+            starredList.splice(index, 1);
+            showToast(`已取消 題號 #${id} 收藏`, "info");
+        }
+        localStorage.setItem('starred_questions', JSON.stringify(starredList));
+        
+        loadCurrentQuestion();
+        renderQuestionList();
+    }
+
+    function toggleStarredFilter() {
+        isStarredOnlyMode = !isStarredOnlyMode;
+        const toggleDot = document.getElementById('starred-toggle-dot');
+        const toggleBtn = document.getElementById('filter-starred');
+        if (isStarredOnlyMode) {
+            toggleBtn.className = "w-10 h-6 bg-amber-500 rounded-full relative transition-colors duration-200 focus:outline-none";
+            toggleDot.style.transform = "translateX(16px)";
+        } else {
+            toggleBtn.className = "w-10 h-6 bg-slate-200 rounded-full relative transition-colors duration-200 focus:outline-none";
+            toggleDot.style.transform = "translateX(0px)";
+        }
+        applyFilters();
+    }
+
+    function savePracticeNote() {
+        if (filteredDatabase.length === 0) return;
+        const q = filteredDatabase[currentIdx];
+        const noteText = document.getElementById('practice-note').value;
+        localStorage.setItem(`note_q_${q.id}`, noteText);
+    }
+
+    function toggleTimer() {
+        const toggleBtn = document.getElementById('btn-timer-toggle');
+        if (isTimerRunning) {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            toggleBtn.innerText = '開始';
+            toggleBtn.className = "p-2 bg-brand-500 hover:bg-brand-600 active:scale-95 transition-all text-white text-xs rounded-lg font-bold";
+        } else {
+            isTimerRunning = true;
+            toggleBtn.innerText = '暫停';
+            toggleBtn.className = "p-2 bg-amber-500 hover:bg-amber-600 active:scale-95 transition-all text-slate-950 text-xs rounded-lg font-bold";
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+    }
+
+    function updateTimer() {
+        if (remainingTime <= 0) {
+            if (currentTimerPhase === 'prepare') {
+                currentTimerPhase = 'answer';
+                remainingTime = 180;
+                document.getElementById('timer-status').innerText = '🔥 答題實演中';
+                document.getElementById('timer-limit').innerText = '限時: 3:00';
+                playTimerBeep(2); 
+            } else {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                document.getElementById('timer-status').innerText = '⌛ 答題時間結束';
+                document.getElementById('btn-timer-toggle').innerText = '開始';
+                document.getElementById('btn-timer-toggle').className = "p-2 bg-brand-500 hover:bg-brand-600 active:scale-95 transition-all text-white text-xs rounded-lg font-bold";
+                playTimerBeep(3); 
+                return;
+            }
+        } else {
+            remainingTime--;
+        }
+        
+        const mins = Math.floor(remainingTime / 60).toString().padStart(2, '0');
+        const secs = (remainingTime % 60).toString().padStart(2, '0');
+        document.getElementById('timer-display').innerText = `${mins}:${secs}`;
+    }
+
+    function resetTimer() {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        currentTimerPhase = 'prepare';
+        remainingTime = 120;
+        document.getElementById('timer-status').innerText = '擬答準備中';
+        document.getElementById('timer-limit').innerText = '限時: 2:00';
+        document.getElementById('timer-display').innerText = '02:00';
+        const toggleBtn = document.getElementById('btn-timer-toggle');
+        toggleBtn.innerText = '開始';
+        toggleBtn.className = "p-2 bg-brand-500 hover:bg-brand-600 active:scale-95 transition-all text-white text-xs rounded-lg font-bold";
+    }
+
+    function playTimerBeep(times) {
+        try {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            let count = 0;
+            function beep() {
+                if(count >= times) return;
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(880, audioCtx.currentTime); 
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                oscillator.start();
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                oscillator.stop(audioCtx.currentTime + 0.3);
+                count++;
+                setTimeout(beep, 400);
+            }
+            beep();
+        } catch(e) {
+            console.log("Audio API not supported");
+        }
+    }
+
+    // 連接 AI 教練 API (內建最新的主任行政口說高分指標)
+    async function askAiCoach(mode) {
+        if (filteredDatabase.length === 0) return;
+        const q = filteredDatabase[currentIdx];
+        
+        const responseBox = document.getElementById('ai-response-box');
+        const responseInner = document.getElementById('ai-response-inner');
+        
+        responseBox.classList.remove('hidden');
+        responseInner.innerHTML = `
+            <div class="flex items-center gap-2 text-amber-400 font-bold text-xs animate-pulse">
+                <i class="fa-solid fa-spinner fa-spin"></i> AI 智慧教練正遵循【最新校園行政口說規範】為您分析答題中，請稍候...
+            </div>
+        `;
+
+        let systemPrompt = `你是一位培育全台頂尖國中小校長與主任的口試召集人。
+你給出的任何指導與擬答，必須完美服膺以下【115年主任最新口說規範與教育政策基準】：
+1. 危機發言一律採用「官方發言新聞稿」之嚴謹架構。
+2. 危機發言必須「先定義問題、說明細節」；隨後「先處理危機（心輔、防堵、救治）、不先究責」。究責與處置後續依法辦理。
+3. 代表學校發言，主體一律使用「我們」（我們學校、我們行政團隊），嚴禁使用單一「我」發言，展現團隊協作格局。
+4. 宣講對象必須定義清楚（如：學生用童趣/口訣語言；教師用支持/減負語言；家長/大眾用誠實/專業語言）。
+5. 答題中必須強力帶入「家長是教育最珍貴合夥人」核心哲學，架構親師生鐵三角。
+6. 擬答結尾必須提供具備力量、朗朗上口的口試行政金句與「專屬SLOGAN」。`;
+
+        let userQuery = "";
+
+        if (mode === 'framework_and_draft') {
+            userQuery = `請針對以下考題，為我研擬大師級口說方案：
+【題目類別】：${q.category}
+【指定行政擔當】：${q.role}
+【題目描述】：${q.title}
+
+請詳細生成以下內容：
+1. 【行政思考藍圖（新聞稿與實務框架）】：定義問題、先處理危機不先究責、合夥人協防。
+2. 【口說高分行政詞彙】：列出5個能在口試中讓評審驚豔的高層次教育專用詞彙（附簡短行政定義與用法）。
+3. 【2分鐘黃金標準口說稿（約500字）】：身分定義「我們」，語氣符合宣講對象，融入「家長是教育的合夥人」理念，並在末尾提供強大的金句與 Slogan。
+4. 【高分細節與盲區迴避】：指出此題最容易犯的低階錯誤（例如使用『我』而非『我們』、危機考題未釐清即先究責等）。`;
+        } else if (mode === 'judge_questions') {
+            userQuery = `請針對此題，模擬口試現場評審委員，在聽完我的回答後會提問的【3個刁鑽追問】：
+【題目描述】：${q.title}
+【行政角色】：${q.role}
+
+請針對這三個問題，各自給出【主任高度的無懈可擊黃金回答提示】，並確保回答中展現「我們代表校方、關懷先於懲處、家長是合夥人」之核心教育精神。`;
+        } else if (mode === 'short_mode') {
+            userQuery = `請將以下題目，為我改寫為【1.5分鐘快說精簡版口說稿（350字以內）】：
+【題目描述】：${q.title}
+【行政角色】：${q.role}
+【原有擬答基礎】：${q.draft || '請全新生成'}。
+
+請確保精簡版口說稿維持「我們」發言主體、提及「家長是教育合夥人」，且末尾附帶鏗鏘有力的結尾 Slogan。`;
+        }
+
+        const apiKey = ""; // API Key 留空，利用 Canvas 免 Key 智慧調用機制運作
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+        const payload = {
+            contents: [{ parts: [{ text: userQuery }] }],
+            systemInstruction: {
+                parts: [{ text: systemPrompt }]
+            }
+        };
+
+        async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
+            try {
+                const response = await fetch(url, options);
+                if (!response.ok) {
+                    if (response.status === 429 && retries > 0) {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        return fetchWithRetry(url, options, retries - 1, delay * 2);
+                    }
+                    throw new Error(`API 請求失敗: ${response.status}`);
+                }
+                return response;
+            } catch (err) {
+                if (retries > 0) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return fetchWithRetry(url, options, retries - 1, delay * 2);
+                }
+                throw err;
+            }
+        }
+
+        try {
+            const response = await fetchWithRetry(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+            const candidate = result.candidates?.[0];
+            if (candidate && candidate.content?.parts?.[0]?.text) {
+                const text = candidate.content.parts[0].text;
+                responseInner.innerHTML = formatMarkdown(text);
+                responseBox.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast("AI 教練解題分析成功！", "success");
+            } else {
+                throw new Error("回應格式異常");
+            }
+        } catch (error) {
+            console.error(error);
+            responseInner.innerHTML = `
+                <div class="text-rose-400 font-bold text-xs p-2">
+                    <i class="fa-solid fa-circle-exclamation mr-1"></i> AI 教練目前連線超載或系統限制。建議您可以：
+                    <ol class="list-decimal list-inside mt-2 space-y-1 font-normal text-slate-300">
+                        <li>再次點擊按鈕重試 (系統具有自動重試機制)</li>
+                        <li>先閱讀現有的系統結構化答題提示。</li>
+                    </ol>
+                </div>
+            `;
+            showToast("AI 解題失敗，請稍候重試", "error");
+        }
+    }
+
+    // Markdown 簡易排版轉換
+    function formatMarkdown(text) {
+        let html = text
+            .replace(/\r\n/g, "\n")
+            .replace(/\n\n/g, "</p><p>")
+            .replace(/\n/g, "<br>")
+            .replace(/### (.*?)(<br>|<\/p>)/g, "<h5 class='text-sm font-black text-amber-400 mt-4 mb-1'>$1</h5>")
+            .replace(/## (.*?)(<br>|<\/p>)/g, "<h4 class='text-base font-black text-amber-500 mt-5 mb-2'>$1</h4>")
+            .replace(/# (.*?)(<br>|<\/p>)/g, "<h3 class='text-lg font-black text-white mt-6 mb-3'>$1</h3>")
+            .replace(/\*\*(.*?)\*\*/g, "<strong class='text-amber-300 font-bold'>$1</strong>")
+            .replace(/\*(.*?)\*/g, "<em>$1</em>")
+            .replace(/`([^`]+)`/g, "<code class='bg-slate-800 text-teal-400 px-1.5 py-0.5 rounded font-mono text-xs'>$1</code>");
+            
+        return `<p class="leading-relaxed text-slate-200">${html}</p>`;
+    }
+
+    // 複製到剪貼簿
+    function copyToClipboard(elementId) {
+        const textToCopy = document.getElementById(elementId).innerText;
+        const textarea = document.createElement('textarea');
+        textarea.value = textToCopy;
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            showToast("口說稿已成功複製到剪貼簿！", "success");
+        } catch (err) {
+            console.error('無法複製', err);
+            showToast("複製失敗，請手動選取複製", "error");
+        }
+        document.body.removeChild(textarea);
+    }
+</script>
+</body>
+</html>
